@@ -581,7 +581,110 @@
       font-family: 'JetBrains Mono', monospace; font-size: 12px;
       display: none; z-index: 4000; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
     }
-  </style>
+  
+/* AGRIVISION 2027 UI REDESIGN — presentation layer only */
+:root, body.theme-obsidian {
+  --bg-base:#07110b; --bg-surface:rgba(9,25,15,.92); --bg-panel:rgba(13,34,21,.82);
+  --bg-panel-elevated:#112d1c; --bg-card:rgba(20,48,31,.72); --bg-card-hover:rgba(27,66,42,.86);
+  --bg-input:#0d2417; --border-subtle:rgba(167,243,208,.12); --border-accent:rgba(52,211,153,.38);
+  --border-glow:rgba(52,211,153,.28); --primary:#22c55e; --primary-bright:#4ade80;
+  --primary-dark:#15803d; --accent-cyan:#2dd4bf; --text-main:#f4fbf6; --text-muted:#a7c9b2; --text-dim:#6e987b;
+}
+body{
+  background:
+    radial-gradient(circle at 12% -10%,rgba(34,197,94,.14),transparent 30rem),
+    radial-gradient(circle at 92% 12%,rgba(45,212,191,.08),transparent 26rem),
+    var(--bg-base);
+  letter-spacing:-.01em;
+}
+header.top-navbar{
+  margin:14px 18px 0; padding:13px 18px; border:1px solid var(--border-subtle); border-radius:18px;
+  background:rgba(7,20,12,.82); box-shadow:0 16px 50px rgba(0,0,0,.22); top:10px;
+}
+.brand-icon-box{width:44px;height:44px;border-radius:14px;box-shadow:0 8px 24px rgba(34,197,94,.22)}
+.brand-title{font-size:19px;letter-spacing:-.5px}.brand-tag{color:var(--text-muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.pill-telemetry,.theme-select-wrap,.btn-icon-header{border-radius:12px;background:rgba(255,255,255,.035)}
+.contact-banner-strip{
+  margin:12px 18px 0!important;border-radius:14px!important;border:1px solid var(--border-subtle)!important;
+  background:linear-gradient(90deg,rgba(34,197,94,.07),rgba(45,212,191,.025))!important;
+}
+.dashboard-bento{
+  width:min(1500px,calc(100% - 36px))!important;margin:18px auto 42px!important;gap:16px!important;
+}
+.card-panel{
+  border:1px solid var(--border-subtle)!important;border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(17,42,26,.9),rgba(9,27,17,.78))!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.18)!important;overflow:hidden;
+}
+.card-panel:hover{border-color:rgba(74,222,128,.24)!important;transform:translateY(-1px);transition:.2s ease}
+.panel-head{padding:16px 18px!important;border-bottom:1px solid var(--border-subtle)!important;background:rgba(255,255,255,.018)!important}
+.panel-title{font-family:'Plus Jakarta Sans',sans-serif!important;font-size:13px!important;letter-spacing:.025em!important}
+.viewport-box{border-radius:16px!important;border:1px solid rgba(74,222,128,.18)!important;background:#020805!important}
+.action-control-card,.hw-card{
+  border-radius:16px!important;border:1px solid var(--border-subtle)!important;background:rgba(255,255,255,.028)!important;
+}
+.pathology-banner-card{
+  border-radius:18px!important;border:1px solid rgba(74,222,128,.2)!important;
+  background:linear-gradient(135deg,rgba(34,197,94,.11),rgba(45,212,191,.045))!important;
+}
+.btn-solid-primary{
+  border-radius:12px!important;background:linear-gradient(135deg,#22c55e,#16a34a)!important;
+  box-shadow:0 8px 22px rgba(34,197,94,.16)!important;font-weight:700!important;
+}
+.btn-outline-action,.input-field,.theme-select{border-radius:11px!important}
+.btn-outline-action:hover{background:rgba(74,222,128,.08)!important;border-color:rgba(74,222,128,.35)!important}
+.badge-tag{border-radius:999px!important;padding-left:9px!important;padding-right:9px!important}
+.hardware-grid{gap:12px!important}.spec-k{color:var(--text-dim)!important}.spec-v{font-weight:600!important}
+.dpad-cluster{filter:drop-shadow(0 12px 20px rgba(0,0,0,.2))}
+.btn-dir,.btn-halt{border-radius:13px!important}
+#map{border-radius:14px!important;overflow:hidden}
+#terminal-logs{border-radius:14px!important}
+.modal-box{border-radius:22px!important;border:1px solid var(--border-subtle)!important;box-shadow:0 30px 90px rgba(0,0,0,.45)!important}
+#toast{border-radius:14px!important}
+@media(max-width:900px){
+  header.top-navbar{margin:8px 8px 0;top:5px}.dashboard-bento{width:calc(100% - 16px)!important;margin:12px auto 30px!important}
+  .contact-banner-strip{margin:8px 8px 0!important}.header-actions-group{width:100%;justify-content:flex-start}
+  .pill-telemetry{flex:1;min-width:120px}.card-panel{border-radius:16px!important}
+}
+@media(max-width:600px){
+  header.top-navbar{padding:12px}.brand-tag{display:none}.brand-title{font-size:17px}
+  .header-actions-group{gap:7px}.pill-telemetry{padding:6px 8px}.dashboard-bento{gap:10px!important}
+  .panel-head{padding:13px 14px!important}.card-panel{box-shadow:0 10px 28px rgba(0,0,0,.16)!important}
+}
+
+
+/* AGRIVISION PRODUCT DASHBOARD V2 */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 72%);z-index:-1}
+.dashboard-bento{grid-template-columns:minmax(0,1.75fr) minmax(320px,.75fr)!important;align-items:start}
+.dashboard-bento>div:first-child,.dashboard-bento>div:last-child{gap:16px!important}
+.dashboard-bento>div:first-child:before{content:"AI CROP HEALTH COMMAND CENTER";display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--primary-bright);padding:4px 2px 0}
+.dashboard-bento>div:last-child:before{content:"ROVER & FIELD OPERATIONS";display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent-cyan);padding:4px 2px 0}
+.dashboard-bento>div:first-child>.card-panel:first-of-type{position:relative;border-color:rgba(74,222,128,.22)!important}
+.dashboard-bento>div:first-child>.card-panel:first-of-type:before{content:"01  SCAN & DIAGNOSE";position:absolute;right:18px;top:18px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--text-dim);z-index:2}
+.dashboard-bento>div:first-child>.card-panel:nth-of-type(2):before{content:"02  SENSOR HEALTH";display:block;padding:14px 18px 0;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--text-dim)}
+.dashboard-bento>div:first-child>.card-panel:nth-of-type(3):before{content:"03  TREATMENT KNOWLEDGE BASE";display:block;padding:14px 18px 0;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--text-dim)}
+.panel-head{min-height:54px}
+.panel-title>span:first-child{font-size:14px}
+.viewport-box{margin:0 16px!important;min-height:420px!important;box-shadow:inset 0 0 60px rgba(0,0,0,.4)}
+.viewport-box:after{content:"AI VISION ACTIVE";position:absolute;top:14px;left:14px;padding:6px 9px;border-radius:999px;background:rgba(5,20,11,.72);border:1px solid rgba(74,222,128,.25);font:700 9px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#86efac;backdrop-filter:blur(8px)}
+.action-control-card{margin:14px 16px!important;padding:14px!important}
+.pathology-banner-card{margin:0 16px 14px!important;padding:16px!important;box-shadow:inset 3px 0 0 #f59e0b}
+#pathology-title{font-size:16px!important;letter-spacing:-.02em}
+.hardware-grid{padding:0 16px 16px!important}
+.hw-card{padding:14px!important;min-height:116px;justify-content:space-between}
+.dashboard-bento>div:last-child>.card-panel{position:relative}
+.dashboard-bento>div:last-child>.card-panel .panel-head{background:linear-gradient(90deg,rgba(45,212,191,.045),transparent)!important}
+#map{height:285px!important}
+#advisory-search{min-height:42px}
+#advisory-tbody tr{transition:background .15s ease}
+#advisory-tbody tr:hover{background:rgba(74,222,128,.045)}
+.contact-banner-strip{max-width:calc(100% - 36px);width:1464px;margin:12px auto 0!important;padding:9px 14px!important}
+.contact-banner-strip:before{content:"ALERT ROUTING";font:800 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--primary-bright)}
+.brand-title:after{content:"LIVE";font:800 8px 'JetBrains Mono',monospace;letter-spacing:.08em;padding:4px 7px;border-radius:999px;color:#86efac;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.22)}
+@media(max-width:1100px){.dashboard-bento{grid-template-columns:1fr!important}.dashboard-bento>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;align-items:start}.dashboard-bento>div:last-child:before{grid-column:1/-1}.dashboard-bento>div:last-child>.card-panel:last-child{grid-column:1/-1}}
+@media(max-width:760px){.dashboard-bento>div:last-child{display:flex!important}.viewport-box{min-height:280px!important;margin:0 10px!important}.action-control-card,.pathology-banner-card{margin-left:10px!important;margin-right:10px!important}.hardware-grid{padding:0 10px 10px!important}.contact-banner-strip:before{display:none}}
+
+</style>
 </head>
 <body class="theme-obsidian">
 
