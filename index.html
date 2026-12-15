@@ -652,6 +652,38 @@ header.top-navbar{
   .panel-head{padding:13px 14px!important}.card-panel{box-shadow:0 10px 28px rgba(0,0,0,.16)!important}
 }
 
+
+/* AGRIVISION PRODUCT DASHBOARD V2 */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 72%);z-index:-1}
+.dashboard-bento{grid-template-columns:minmax(0,1.75fr) minmax(320px,.75fr)!important;align-items:start}
+.dashboard-bento>div:first-child,.dashboard-bento>div:last-child{gap:16px!important}
+.dashboard-bento>div:first-child:before{content:"AI CROP HEALTH COMMAND CENTER";display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--primary-bright);padding:4px 2px 0}
+.dashboard-bento>div:last-child:before{content:"ROVER & FIELD OPERATIONS";display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent-cyan);padding:4px 2px 0}
+.dashboard-bento>div:first-child>.card-panel:first-of-type{position:relative;border-color:rgba(74,222,128,.22)!important}
+.dashboard-bento>div:first-child>.card-panel:first-of-type:before{content:"01  SCAN & DIAGNOSE";position:absolute;right:18px;top:18px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--text-dim);z-index:2}
+.dashboard-bento>div:first-child>.card-panel:nth-of-type(2):before{content:"02  SENSOR HEALTH";display:block;padding:14px 18px 0;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--text-dim)}
+.dashboard-bento>div:first-child>.card-panel:nth-of-type(3):before{content:"03  TREATMENT KNOWLEDGE BASE";display:block;padding:14px 18px 0;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--text-dim)}
+.panel-head{min-height:54px}
+.panel-title>span:first-child{font-size:14px}
+.viewport-box{margin:0 16px!important;min-height:420px!important;box-shadow:inset 0 0 60px rgba(0,0,0,.4)}
+.viewport-box:after{content:"AI VISION ACTIVE";position:absolute;top:14px;left:14px;padding:6px 9px;border-radius:999px;background:rgba(5,20,11,.72);border:1px solid rgba(74,222,128,.25);font:700 9px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#86efac;backdrop-filter:blur(8px)}
+.action-control-card{margin:14px 16px!important;padding:14px!important}
+.pathology-banner-card{margin:0 16px 14px!important;padding:16px!important;box-shadow:inset 3px 0 0 #f59e0b}
+#pathology-title{font-size:16px!important;letter-spacing:-.02em}
+.hardware-grid{padding:0 16px 16px!important}
+.hw-card{padding:14px!important;min-height:116px;justify-content:space-between}
+.dashboard-bento>div:last-child>.card-panel{position:relative}
+.dashboard-bento>div:last-child>.card-panel .panel-head{background:linear-gradient(90deg,rgba(45,212,191,.045),transparent)!important}
+#map{height:285px!important}
+#advisory-search{min-height:42px}
+#advisory-tbody tr{transition:background .15s ease}
+#advisory-tbody tr:hover{background:rgba(74,222,128,.045)}
+.contact-banner-strip{max-width:calc(100% - 36px);width:1464px;margin:12px auto 0!important;padding:9px 14px!important}
+.contact-banner-strip:before{content:"ALERT ROUTING";font:800 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--primary-bright)}
+.brand-title:after{content:"LIVE";font:800 8px 'JetBrains Mono',monospace;letter-spacing:.08em;padding:4px 7px;border-radius:999px;color:#86efac;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.22)}
+@media(max-width:1100px){.dashboard-bento{grid-template-columns:1fr!important}.dashboard-bento>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;align-items:start}.dashboard-bento>div:last-child:before{grid-column:1/-1}.dashboard-bento>div:last-child>.card-panel:last-child{grid-column:1/-1}}
+@media(max-width:760px){.dashboard-bento>div:last-child{display:flex!important}.viewport-box{min-height:280px!important;margin:0 10px!important}.action-control-card,.pathology-banner-card{margin-left:10px!important;margin-right:10px!important}.hardware-grid{padding:0 10px 10px!important}.contact-banner-strip:before{display:none}}
+
 </style>
 </head>
 <body class="theme-obsidian">
