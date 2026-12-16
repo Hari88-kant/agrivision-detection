@@ -684,9 +684,39 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 @media(max-width:1100px){.dashboard-bento{grid-template-columns:1fr!important}.dashboard-bento>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;align-items:start}.dashboard-bento>div:last-child:before{grid-column:1/-1}.dashboard-bento>div:last-child>.card-panel:last-child{grid-column:1/-1}}
 @media(max-width:760px){.dashboard-bento>div:last-child{display:flex!important}.viewport-box{min-height:280px!important;margin:0 10px!important}.action-control-card,.pathology-banner-card{margin-left:10px!important;margin-right:10px!important}.hardware-grid{padding:0 10px 10px!important}.contact-banner-strip:before{display:none}}
 
+
+/* AGRIVISION FULL REBUILD 3 */
+.agri-command-hero{width:min(1464px,calc(100% - 36px));margin:18px auto 0;min-height:330px;padding:42px 46px;display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center;border:1px solid rgba(74,222,128,.18);border-radius:26px;background:radial-gradient(circle at 80% 10%,rgba(34,197,94,.18),transparent 38%),linear-gradient(135deg,#0c2416 0%,#07140c 58%,#06100a 100%);box-shadow:0 28px 80px rgba(0,0,0,.3);overflow:hidden;position:relative}
+.agri-command-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(74,222,128,.09);border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 55px rgba(74,222,128,.025),0 0 0 110px rgba(74,222,128,.018)}
+.agri-hero-copy{position:relative;z-index:1}.agri-eyebrow{font:800 10px 'JetBrains Mono',monospace;letter-spacing:.15em;color:#86efac;display:flex;align-items:center;gap:9px}.agri-eyebrow span{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 14px #22c55e}
+.agri-hero-copy h1{font:800 clamp(34px,4vw,58px)/1.02 'Plus Jakarta Sans',sans-serif;letter-spacing:-.055em;margin:14px 0;color:#f7fff9;max-width:760px}.agri-hero-copy h1 em{font-style:normal;color:#4ade80}.agri-hero-copy p{max-width:650px;color:#a9cbb4;font-size:14px;line-height:1.7;margin:0 0 24px}.agri-hero-actions{display:flex;gap:10px;flex-wrap:wrap}.agri-hero-actions button{padding:11px 16px!important;font-size:12px!important}
+.agri-hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}.agri-hero-stats>div{min-height:118px;padding:17px;border:1px solid rgba(167,243,208,.12);border-radius:17px;background:rgba(255,255,255,.035);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center}.agri-hero-stats span{font:700 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#6e987b}.agri-hero-stats strong{font:800 22px 'Plus Jakarta Sans',sans-serif;color:#fff;margin:5px 0}.agri-hero-stats small{font-size:10px;color:#86a990}.agri-hero-stats .agri-online{color:#4ade80;font-size:18px}
+.top-navbar{border-radius:16px!important}.dashboard-bento{margin-top:14px!important}
+@media(max-width:900px){.agri-command-hero{width:calc(100% - 16px);grid-template-columns:1fr;padding:30px 26px;gap:26px}.agri-hero-copy h1{font-size:40px}.agri-hero-stats{grid-template-columns:repeat(4,1fr)}.agri-hero-stats>div{min-height:95px}}
+@media(max-width:650px){.agri-command-hero{padding:26px 20px;border-radius:20px}.agri-hero-copy h1{font-size:34px}.agri-hero-stats{grid-template-columns:1fr 1fr}.agri-hero-stats>div{min-height:100px}}
+
 </style>
 </head>
 <body class="theme-obsidian">
+
+  <section class="agri-command-hero">
+    <div class="agri-hero-copy">
+      <div class="agri-eyebrow"><span></span> AGRIVISION • AI FIELD INTELLIGENCE</div>
+      <h1>See crop disease.<br><em>Act before it spreads.</em></h1>
+      <p>Real-time foliar disease detection, treatment guidance and autonomous rover telemetry in one field-ready command center.</p>
+      <div class="agri-hero-actions">
+        <button class="btn-solid-primary" onclick="document.getElementById('leaf-photo-input').click()">🌿 Scan a Leaf</button>
+        <button class="btn-outline-action" onclick="document.getElementById('viewport').scrollIntoView({behavior:'smooth',block:'center'})">◉ Open Live Vision</button>
+      </div>
+    </div>
+    <div class="agri-hero-stats">
+      <div><span>AI MODEL</span><strong>YOLOv8</strong><small>Edge inference</small></div>
+      <div><span>CROP LIBRARY</span><strong>113</strong><small>Pathology remedies</small></div>
+      <div><span>ROVER LINK</span><strong class="agri-online">ONLINE</strong><small>Field telemetry</small></div>
+      <div><span>VISION</span><strong>15.2 FPS</strong><small>Live processing</small></div>
+    </div>
+  </section>
+
 
   <header class="top-navbar">
     <div class="brand-wrap">
