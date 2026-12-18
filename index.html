@@ -7,7 +7,7 @@
   
   <!-- Leaflet GIS & High-Performance Web Fonts -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -695,7 +695,43 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 @media(max-width:900px){.agri-command-hero{width:calc(100% - 16px);grid-template-columns:1fr;padding:30px 26px;gap:26px}.agri-hero-copy h1{font-size:40px}.agri-hero-stats{grid-template-columns:repeat(4,1fr)}.agri-hero-stats>div{min-height:95px}}
 @media(max-width:650px){.agri-command-hero{padding:26px 20px;border-radius:20px}.agri-hero-copy h1{font-size:34px}.agri-hero-stats{grid-template-columns:1fr 1fr}.agri-hero-stats>div{min-height:100px}}
 
-</style>
+
+    /* AGRIVISION UX REFRESH 4 — accessible model picker, GPS state, performance */
+    .model-picker { position: relative; min-width: 250px; }
+    .model-picker-trigger { width: 100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; color:var(--text-main); background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:12px; cursor:pointer; transition:.2s ease; }
+    .model-picker-trigger:hover, .model-picker-trigger[aria-expanded="true"] { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent); }
+    .model-picker-copy { display:flex; flex-direction:column; text-align:left; min-width:0; }
+    .model-picker-copy strong { font:700 12px 'Plus Jakarta Sans',sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .model-picker-copy small { color:var(--text-muted); font:500 10px 'JetBrains Mono',monospace; margin-top:2px; }
+    .model-picker-menu { position:absolute; z-index:1200; top:calc(100% + 8px); right:0; width:min(390px,90vw); padding:8px; display:none; background:var(--bg-panel-elevated); border:1px solid var(--border-subtle); border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,.45); backdrop-filter:blur(18px); }
+    .model-picker-menu.open { display:grid; gap:6px; animation:menuIn .16s ease-out; }
+    @keyframes menuIn { from { opacity:0; transform:translateY(-6px) scale(.98); } }
+    .model-option { display:grid; grid-template-columns:38px 1fr auto; align-items:center; gap:10px; width:100%; padding:10px; color:var(--text-main); background:transparent; border:1px solid transparent; border-radius:10px; cursor:pointer; text-align:left; }
+    .model-option:hover { background:var(--bg-card-hover); border-color:var(--border-subtle); }
+    .model-option.active { background:var(--badge-bg); border-color:var(--border-accent); }
+    .model-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--bg-card); font-size:18px; }
+    .model-option-copy strong { display:block; font:700 12px 'Plus Jakarta Sans',sans-serif; }
+    .model-option-copy small { color:var(--text-muted); font:500 9.5px 'JetBrains Mono',monospace; }
+    .model-metrics { text-align:right; font:600 9px 'JetBrains Mono',monospace; color:var(--primary-bright); }
+    .location-toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .gps-state { display:inline-flex; align-items:center; gap:7px; padding:6px 9px; border-radius:999px; background:var(--bg-card); color:var(--text-muted); font:600 10px 'JetBrains Mono',monospace; }
+    .gps-state::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--text-dim); }
+    .gps-state.loading::before { background:var(--accent-amber); box-shadow:0 0 0 5px color-mix(in srgb,var(--accent-amber) 15%,transparent); animation:gpsPulse 1.1s infinite; }
+    .gps-state.live::before { background:var(--primary-bright); box-shadow:0 0 0 5px color-mix(in srgb,var(--primary) 15%,transparent); }
+    .gps-state.error::before { background:var(--accent-rose); }
+    @keyframes gpsPulse { 50% { opacity:.35; } }
+    .location-summary { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:14px; background:var(--bg-card); padding:10px 14px; border-radius:10px; border:1px solid var(--border-subtle); font:11px 'JetBrains Mono',monospace; }
+    .location-summary .gps-label { color:var(--text-muted); }
+    .location-help { color:var(--text-muted); font-size:10px; line-height:1.45; }
+    @media (max-width:760px) {
+      .panel-title { flex-wrap:wrap; }
+      .model-picker { min-width:100%; order:3; }
+      .location-summary { grid-template-columns:1fr; gap:5px; }
+      .location-toolbar { width:100%; }
+      .location-toolbar .btn-solid-primary { flex:1; }
+    }
+
+  </style>
 </head>
 <body class="theme-obsidian">
 
@@ -778,7 +814,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
           <span style="color: var(--text-dim);">16:25 IST</span>
         </div>
         <div style="color: var(--text-muted); margin-top:2px;">Prescribed: Mancozeb 75% WP @ 2.5g/L</div>
-        <div style="color: var(--primary-bright); font-size: 11px; margin-top: 2px;" id="notif-first-target">Target: harikant4880@gmail.com</div>
+        <div style="color: var(--primary-bright); font-size: 11px; margin-top: 2px;" id="notif-first-target">Target: </div>
       </div>
     </div>
   </div>
@@ -787,9 +823,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     <div class="contact-display-item">
       <span>📡 Real-Time Alert Target:</span>
       <span>Email:</span>
-      <strong style="color: #fff;" id="curr-email-display">harikant4880@gmail.com</strong>
+      <strong style="color: #fff;" id="curr-email-display"></strong>
       <span style="margin-left: 8px;">| Mobile:</span>
-      <strong style="color: #fff;" id="curr-phone-display">+91 98450 12849</strong>
+      <strong style="color: #fff;" id="curr-phone-display"></strong>
     </div>
 
     <div style="display: flex; gap: 10px; align-items: center;">
@@ -816,13 +852,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
           <div class="panel-title">
             <span>Computer Vision Viewport</span>
             <span class="badge-tag" id="active-model-badge">YOLOv8n-Foliar</span>
-            <select id="ai-model-selector" class="input-field" style="width: auto; padding: 4px 10px; font-size: 11px; border-radius: 9999px;" onchange="switchAIModel(this.value)" title="Switch active AI pathology detection model">
-              <option value="yolov8n">YOLOv8n-Foliar (Edge Nano • 15.2 FPS)</option>
-              <option value="yolov8s">YOLOv8s-Foliar (Balanced Small • 11.8 FPS)</option>
-              <option value="yolov8m">YOLOv8m-Pathology (High Precision • 7.4 FPS)</option>
-              <option value="mobilenetv2">MobileNetV2-SSD (Ultra-Light • 24.0 FPS)</option>
-              <option value="efficientnet">EfficientNet-B0 (Deep Classifier • 9.6 FPS)</option>
-            </select>
+            <div class="model-picker" id="model-picker">
+              <button class="model-picker-trigger" id="model-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleModelPicker()" title="Choose the AI model">
+                <span class="model-picker-copy"><strong id="model-picker-name">YOLOv8n-Foliar</strong><small id="model-picker-detail">Edge Nano • Real-Time Rover</small></span>
+                <span aria-hidden="true">⌄</span>
+              </button>
+              <div class="model-picker-menu" id="model-picker-menu" role="listbox" aria-label="AI detection model"></div>
+            </div>
           </div>
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--primary-bright);" id="feed-status">
             ● LIVE STREAM | 15.2 FPS (DVP 10MHz)
@@ -977,7 +1013,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
               <span class="badge-tag" style="background:rgba(16,185,129,0.15); color:var(--primary-bright);" id="card-wifi-sec-badge">WPA3-SAE</span>
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:17px; font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="card-wifi-ssid-display">
-              Agrivision_Field_Rover
+              AGRIVISION_ROVER
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between;">
               <span>Integrity: <strong style="color:var(--primary-bright);" id="card-wifi-integ-score">92/100</strong></span>
@@ -1070,17 +1106,22 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
         <div class="panel-head">
           <div class="panel-title">
             <span>Real-Time Field Location</span>
-            <span class="badge-tag">Alliance Lot 3 GPS</span>
+            <span class="badge-tag">Device GPS</span>
           </div>
-          <button class="btn-solid-primary" style="padding:5px 12px; font-size:11px;" onclick="startRealtimeTracking()">
-            📍 Live GPS Lock
-          </button>
+          <div class="location-toolbar">
+            <span class="gps-state" id="gps-state" role="status" aria-live="polite">Ready to locate</span>
+            <button class="btn-solid-primary" id="gps-button" style="padding:7px 12px;font-size:11px;" onclick="startRealtimeTracking(true)">
+              📍 Use My Location
+            </button>
+          </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; background:var(--bg-card); padding:8px 14px; border-radius:8px; border:1px solid var(--border-subtle); font-family:'JetBrains Mono', monospace; font-size:11px;">
-          <div>GPS: <strong style="color:var(--primary-bright);" id="gps-coords">12.82580° N, 77.71260° E</strong></div>
-          <div>Accuracy: <span style="color:var(--accent-cyan);" id="gps-acc">±2.4 m</span></div>
+        <div class="location-summary">
+          <div><span class="gps-label">Coordinates</span><br><strong style="color:var(--primary-bright);" id="gps-coords">Waiting for device location…</strong></div>
+          <div><span class="gps-label">Accuracy</span><br><span style="color:var(--accent-cyan);" id="gps-acc">—</span></div>
+          <div><span class="gps-label">Last update</span><br><span id="gps-updated">—</span></div>
         </div>
+        <div class="location-help" id="gps-help">Location works on HTTPS. When prompted, choose “Allow while using this site”. Your coordinates stay in this browser.</div>
 
         <div id="map" style="width:100%; height:240px; border-radius:12px; border:1px solid var(--border-subtle);"></div>
       </section>
@@ -1120,12 +1161,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 
       <div style="display:flex; flex-direction:column; gap:6px;">
         <label style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim);">Target Email Address:</label>
-        <input type="email" id="edit-email-input" class="input-field" value="harikant4880@gmail.com">
+        <input type="email" id="edit-email-input" class="input-field" value="">
       </div>
 
       <div style="display:flex; flex-direction:column; gap:6px;">
         <label style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim);">Target Mobile Number (SMS / WhatsApp):</label>
-        <input type="text" id="edit-phone-input" class="input-field" value="+91 98450 12849">
+        <input type="text" id="edit-phone-input" class="input-field" value="">
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
@@ -1146,7 +1187,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
       </div>
 
       <div style="font-size:12px; color:var(--text-muted);">
-        Recipient: <strong style="color:var(--primary-bright);" id="modal-target-email">harikant4880@gmail.com</strong> | Phone: <strong style="color:#fff;" id="modal-target-phone">+91 98450 12849</strong>
+        Recipient: <strong style="color:var(--primary-bright);" id="modal-target-email"></strong> | Phone: <strong style="color:#fff;" id="modal-target-phone"></strong>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:4px;">
@@ -1200,7 +1241,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 
           <div class="spec-kv-row">
             <span class="spec-k">SSID (Broadcast):</span>
-            <span class="spec-v" id="wifi-modal-ssid" style="color:var(--primary-bright);">Agrivision_Field_Rover</span>
+            <span class="spec-v" id="wifi-modal-ssid" style="color:var(--primary-bright);">AGRIVISION_ROVER</span>
           </div>
           <div class="spec-kv-row">
             <span class="spec-k">BSSID (AP MAC):</span>
@@ -1252,7 +1293,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
               <span id="pwd-visible-btn" onclick="togglePasswordVisibility()" style="cursor:pointer; color:var(--primary-bright); font-weight:600;">👁️ Show</span>
             </div>
             <div style="position:relative;">
-              <input type="password" id="wifi-pass-input" class="input-field" value="agrivision2026" oninput="onWifiPasswordInput(this.value)" style="letter-spacing: 1px;">
+              <input type="password" id="wifi-pass-input" class="input-field" value="" oninput="onWifiPasswordInput(this.value)" style="letter-spacing: 1px;">
             </div>
           </div>
 
@@ -1320,7 +1361,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
           <div>
             <label style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim);">Rover SSID Name:</label>
-            <input type="text" id="edit-wifi-ssid" class="input-field" value="Agrivision_Field_Rover" style="margin-top:4px;">
+            <input type="text" id="edit-wifi-ssid" class="input-field" value="AGRIVISION_ROVER" style="margin-top:4px;">
           </div>
           <div>
             <label style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim);">Generate Suggested Strong Password:</label>
@@ -3118,10 +3159,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
       }
     }));
 
-    let userEmail = localStorage.getItem("agri_user_email") || "harikant4880@gmail.com";
-    let userPhone = localStorage.getItem("agri_user_phone") || "+91 98450 12849";
-    let wifiSSID = localStorage.getItem("agri_wifi_ssid") || "Agrivision_Field_Rover";
-    let wifiPass = localStorage.getItem("agri_wifi_pass") || "agrivision2026";
+    let userEmail = localStorage.getItem("agri_user_email") || "";
+    let userPhone = localStorage.getItem("agri_user_phone") || "";
+    let wifiSSID = localStorage.getItem("agri_wifi_ssid") || "AGRIVISION_ROVER";
+    let wifiPass = localStorage.getItem("agri_wifi_pass") || "";
     let wifiPassVisible = false;
     let sampleIdx = Math.max(0, samples.findIndex(s => s.sno === 28));
     let confidence = 0.85;
@@ -3136,6 +3177,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     let currentPWM = 191;
     let roverLat = 12.8258, roverLng = 77.7126;
     let map, marker, pathLine;
+    let geolocationWatchId = null;
     let path = [[roverLat, roverLng]];
     let logs = [];
     let customUploaded = false;
@@ -3160,6 +3202,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
       populateExcelCropSelector();
       renderAdvisory(diseases);
       setMailDispatchMode(true, true);
+      renderModelPicker();
       switchAIModel(activeModelKey, true);
       initMap();
       renderScene();
@@ -3170,6 +3213,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
       logEvent("CONFIG", `Real-time destination: ${userEmail} | ${userPhone}`, "safe");
 
       setInterval(() => {
+        if (document.hidden) return;
         const dist = (40 + (Math.random() * 6 - 3)).toFixed(1);
         document.getElementById("sonar-dist").innerText = dist;
         document.getElementById("wifi-rssi").innerText = (-58 + Math.floor(Math.random() * 3 - 1)) + " dBm";
@@ -3578,19 +3622,51 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       });
     }
 
+    function renderModelPicker() {
+      const menu = document.getElementById("model-picker-menu");
+      if (!menu) return;
+      const icons = { yolov8n:"⚡", yolov8s:"⚖️", yolov8m:"🎯", mobilenetv2:"🔋", efficientnet:"🔬" };
+      menu.innerHTML = Object.entries(AI_MODELS).map(([key, m]) => `
+        <button type="button" class="model-option ${key === activeModelKey ? "active" : ""}" role="option" aria-selected="${key === activeModelKey}" onclick="switchAIModel('${key}')">
+          <span class="model-icon">${icons[key] || "🧠"}</span>
+          <span class="model-option-copy"><strong>${m.name}</strong><small>${m.desc}</small></span>
+          <span class="model-metrics">${m.fps} FPS<br>${m.latency} ms</span>
+        </button>`).join("");
+    }
+
+    function toggleModelPicker(force) {
+      const menu = document.getElementById("model-picker-menu");
+      const trigger = document.getElementById("model-picker-trigger");
+      if (!menu || !trigger) return;
+      const open = typeof force === "boolean" ? force : !menu.classList.contains("open");
+      menu.classList.toggle("open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+    }
+
+    document.addEventListener("click", (event) => {
+      const picker = document.getElementById("model-picker");
+      if (picker && !picker.contains(event.target)) toggleModelPicker(false);
+    });
+
     function switchAIModel(modelKey, silent = false) {
       const m = AI_MODELS[modelKey] || AI_MODELS.yolov8n;
-      activeModelKey = modelKey;
+      activeModelKey = AI_MODELS[modelKey] ? modelKey : "yolov8n";
       localStorage.setItem("agri_ai_model", activeModelKey);
-      const sel = document.getElementById("ai-model-selector");
-      if (sel) sel.value = activeModelKey;
       const badge = document.getElementById("active-model-badge");
       if (badge) badge.innerText = m.name;
+      const name = document.getElementById("model-picker-name");
+      const detail = document.getElementById("model-picker-detail");
+      if (name) name.innerText = m.name;
+      if (detail) detail.innerText = `${m.desc} • ${m.fps} FPS`;
+      const feed = document.getElementById("feed-status");
+      if (feed) feed.innerText = `● LIVE STREAM | ${m.fps.toFixed(1)} FPS • ${m.latency.toFixed(1)} ms`;
       const latEl = document.getElementById("edge-lat");
       if (latEl) latEl.innerText = m.latency.toFixed(1);
+      renderModelPicker();
+      toggleModelPicker(false);
       if (!silent) {
         logEvent("MODEL-SWITCH", `Loaded ${m.name} (${m.desc}) @ ${m.fps} FPS / ${m.latency} ms`, "safe");
-        showToast(`🧠 Model Switched: ${m.name}`);
+        showToast(`🧠 Active model: ${m.name}`);
         renderScene(false);
       }
     }
@@ -3854,33 +3930,91 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       logEvent("STORAGE", `Snapshot saved for ${currentDiagnosis.crop}`, "safe");
     }
 
-    function startRealtimeTracking() {
-      if ("geolocation" in navigator) {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            roverLat = pos.coords.latitude;
-            roverLng = pos.coords.longitude;
-            updateMap(roverLat, roverLng, pos.coords.accuracy);
-            logEvent("GPS", `Browser location locked: ${roverLat.toFixed(5)}, ${roverLng.toFixed(5)}`, "safe");
-            showToast("📍 Real-time Location Locked!");
-          },
-          () => {
-            roverLat = 12.8258; roverLng = 77.7126;
-            updateMap(roverLat, roverLng, 3.5);
-          },
-          { enableHighAccuracy: true }
-        );
+    function setGPSState(state, message, help) {
+      const stateEl = document.getElementById("gps-state");
+      const helpEl = document.getElementById("gps-help");
+      if (stateEl) {
+        stateEl.className = `gps-state ${state || ""}`.trim();
+        stateEl.textContent = message;
       }
+      if (helpEl && help) helpEl.textContent = help;
+    }
+
+    function geolocationErrorMessage(error) {
+      if (!error) return "Location could not be retrieved.";
+      if (error.code === 1) return "Location permission was denied. Enable Location for this site in browser settings, then retry.";
+      if (error.code === 2) return "Your device could not determine its location. Check GPS, Wi-Fi, or mobile data.";
+      if (error.code === 3) return "Location request timed out. Move near a window or enable device GPS, then retry.";
+      return "Location could not be retrieved.";
+    }
+
+    async function startRealtimeTracking(userInitiated = false) {
+      if (!window.isSecureContext) {
+        setGPSState("error", "HTTPS required", "Live location is blocked on insecure pages. Open the HTTPS deployment and retry.");
+        return;
+      }
+      if (!("geolocation" in navigator)) {
+        setGPSState("error", "GPS unavailable", "This browser or device does not support geolocation.");
+        return;
+      }
+
+      if (geolocationWatchId !== null) {
+        navigator.geolocation.clearWatch(geolocationWatchId);
+        geolocationWatchId = null;
+      }
+
+      setGPSState("loading", "Locating device…", "Waiting for a precise GPS fix. This can take a few seconds.");
+      const button = document.getElementById("gps-button");
+      if (button) { button.disabled = true; button.textContent = "⌛ Locating…"; }
+
+      const onSuccess = (pos) => {
+        updateMap(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+        setGPSState("live", "Live tracking", `GPS active • ${pos.coords.accuracy.toFixed(0)} m accuracy • coordinates stay on this device.`);
+        if (button) { button.disabled = false; button.textContent = "↻ Refresh Location"; }
+        logEvent("GPS", `Device location: ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)} ±${pos.coords.accuracy.toFixed(0)}m`, "safe");
+        if (userInitiated) { showToast("📍 Live location connected"); userInitiated = false; }
+      };
+
+      const onError = (error) => {
+        const message = geolocationErrorMessage(error);
+        setGPSState("error", error && error.code === 1 ? "Permission blocked" : "Location unavailable", message);
+        if (button) { button.disabled = false; button.textContent = "↻ Retry Location"; }
+        logEvent("GPS", message, "warn");
+        if (userInitiated) showToast("⚠️ " + message);
+      };
+
+      try {
+        if (navigator.permissions && navigator.permissions.query) {
+          const permission = await navigator.permissions.query({ name: "geolocation" });
+          if (permission.state === "denied") {
+            onError({ code: 1 });
+            return;
+          }
+        }
+      } catch (_) {}
+
+      geolocationWatchId = navigator.geolocation.watchPosition(onSuccess, onError, {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 10000
+      });
     }
 
     function updateMap(lat, lng, acc) {
       roverLat = lat; roverLng = lng;
+      if (!map || !marker || !pathLine) return;
       marker.setLatLng([lat, lng]);
-      path.push([lat, lng]);
-      pathLine.setLatLngs(path);
-      map.setView([lat, lng], 18);
-      document.getElementById("gps-coords").innerText = `${lat.toFixed(5)}° N, ${lng.toFixed(5)}° E`;
-      document.getElementById("gps-acc").innerText = `±${acc.toFixed(1)} m`;
+      const previous = path[path.length - 1];
+      if (!previous || Math.abs(previous[0] - lat) + Math.abs(previous[1] - lng) > 0.00001) {
+        path.push([lat, lng]);
+        if (path.length > 120) path.shift();
+        pathLine.setLatLngs(path);
+      }
+      map.setView([lat, lng], Math.max(map.getZoom(), 17));
+      document.getElementById("gps-coords").innerText = `${Math.abs(lat).toFixed(5)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lng).toFixed(5)}° ${lng >= 0 ? "E" : "W"}`;
+      document.getElementById("gps-acc").innerText = Number.isFinite(acc) ? `±${acc.toFixed(1)} m` : "—";
+      const updated = document.getElementById("gps-updated");
+      if (updated) updated.innerText = new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit", second:"2-digit" });
     }
 
     function initMap() {
