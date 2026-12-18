@@ -6,16 +6,23 @@
   <meta name="description" content="AgriVision Pro is an AI crop disease detection and autonomous field telemetry dashboard with treatment guidance and live GPS.">
   <meta name="theme-color" content="#07140c">
   <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="AGRIVISION PRO | Foliar Pathology &amp; Autonomous Telemetry Workstation">
+  <meta property="og:description" content="Real-time foliar crop disease detection, agrochemical formulary viewer, and autonomous rover telemetry for Alliance University Lot 3 field trials.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' font-size='36' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
   <title>AGRIVISION PRO | Foliar Pathology & Autonomous Telemetry Workstation</title>
   
-  <!-- Leaflet GIS & High-Performance Web Fonts -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  
+  <!-- Preconnect, DNS Prefetch & LCP Hero Preload -->
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="dns-prefetch" href="//unpkg.com">
   <link rel="dns-prefetch" href="//tile.openstreetmap.org">
+  <link rel="preload" as="image" href="sample_leaves/potato_late_blight.jpg" fetchpriority="high">
+
+  <!-- Leaflet GIS & High-Performance Web Fonts -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
@@ -1428,7 +1435,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 
       <div style="display:grid; grid-template-columns: 1fr 1.15fr; gap:16px; align-items:center;">
         <div style="background:#fff; border-radius:12px; border:2px solid var(--border-accent); padding:10px; display:flex; align-items:center; justify-content:center; min-height:240px;">
-          <img id="med-viewer-img" src="medicine_images/metalaxyl_mancozeb_mz.jpg" alt="Medicine Preview" style="max-width:100%; max-height:260px; object-fit:contain; border-radius:8px;">
+          <img id="med-viewer-img" src="medicine_images/metalaxyl_mancozeb_mz.jpg" alt="Medicine Preview" decoding="async" style="max-width:100%; max-height:260px; object-fit:contain; border-radius:8px;">
         </div>
         <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:8px;">
           <div id="med-viewer-name" style="font-family:'Plus Jakarta Sans', sans-serif; font-size:16px; font-weight:800; color:var(--primary-bright);">METALAXYL + MANCOZEB</div>
@@ -3743,14 +3750,12 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       const bboxBox = document.getElementById("bbox-container");
       bboxBox.innerHTML = "";
       if (s.box.conf >= confidence) {
-        const scaleX = bboxBox.clientWidth / 960;
-        const scaleY = bboxBox.clientHeight / 540;
         const div = document.createElement("div");
         div.className = "bbox";
-        div.style.left = (s.box.x * scaleX) + "px";
-        div.style.top = (s.box.y * scaleY) + "px";
-        div.style.width = (s.box.w * scaleX) + "px";
-        div.style.height = (s.box.h * scaleY) + "px";
+        div.style.left = ((s.box.x / 960) * 100).toFixed(2) + "%";
+        div.style.top = ((s.box.y / 540) * 100).toFixed(2) + "%";
+        div.style.width = ((s.box.w / 960) * 100).toFixed(2) + "%";
+        div.style.height = ((s.box.h / 540) * 100).toFixed(2) + "%";
         div.innerHTML = `<div class="bbox-tag">${s.box.label} ${(s.box.conf*100).toFixed(0)}%</div>`;
         bboxBox.appendChild(div);
       }
@@ -3899,16 +3904,14 @@ Timestamp: ${new Date().toLocaleString()} IST`;
 
           const bboxBox = document.getElementById("bbox-container");
           bboxBox.innerHTML = "";
-          const scaleX = bboxBox.clientWidth / 960;
-          const scaleY = bboxBox.clientHeight / 540;
 
           if (match.severity !== "HEALTHY") {
             const div = document.createElement("div");
             div.className = "bbox";
-            div.style.left = (stats.box.x * scaleX) + "px";
-            div.style.top = (stats.box.y * scaleY) + "px";
-            div.style.width = (stats.box.w * scaleX) + "px";
-            div.style.height = (stats.box.h * scaleY) + "px";
+            div.style.left = ((stats.box.x / 960) * 100).toFixed(2) + "%";
+            div.style.top = ((stats.box.y / 540) * 100).toFixed(2) + "%";
+            div.style.width = ((stats.box.w / 960) * 100).toFixed(2) + "%";
+            div.style.height = ((stats.box.h / 540) * 100).toFixed(2) + "%";
             div.innerHTML = `<div class="bbox-tag">${match.disease.split("(")[0]} ${detConf}%</div>`;
             bboxBox.appendChild(div);
           }
@@ -4200,6 +4203,12 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       advisoryFilterTimer = setTimeout(filterAdvisory, 160);
     }
 
+    let filterTimer = null;
+    function debouncedFilterAdvisory() {
+      clearTimeout(filterTimer);
+      filterTimer = setTimeout(filterAdvisory, 120);
+    }
+
     function filterAdvisory() {
       const q = document.getElementById("advisory-search").value.trim().toLowerCase();
       const cat = document.getElementById("advisory-cat").value;
@@ -4268,7 +4277,7 @@ Timestamp: ${new Date().toLocaleString()} IST`;
         btn.onclick = () => { medViewerIdx = idx; renderMedicineViewer(); };
         btn.title = item.name;
         btn.style.cssText = `flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:4px; padding:5px; border-radius:8px; cursor:pointer; background:${idx === medViewerIdx ? "rgba(16,185,129,0.2)" : "var(--bg-card)"}; border:2px solid ${idx === medViewerIdx ? "var(--primary-bright)" : "var(--border-subtle)"}; width:78px;`;
-        btn.innerHTML = `<img src="${item.img}" alt="${item.name}" style="width:52px; height:44px; object-fit:cover; border-radius:6px; background:#fff;"><span style="font-family:'JetBrains Mono', monospace; font-size:9px; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:68px;">${item.name.split(" ")[0]}</span>`;
+        btn.innerHTML = `<img src="${item.img}" alt="${item.name}" width="52" height="44" loading="lazy" decoding="async" style="width:52px; height:44px; object-fit:cover; border-radius:6px; background:#fff;"><span style="font-family:'JetBrains Mono', monospace; font-size:9px; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:68px;">${item.name.split(" ")[0]}</span>`;
         strip.appendChild(btn);
       });
     }

@@ -3,14 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgriVision Pro is an AI crop disease detection and autonomous field telemetry dashboard with treatment guidance and live GPS.">
+  <meta name="theme-color" content="#07140c">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="AGRIVISION PRO | Foliar Pathology &amp; Autonomous Telemetry Workstation">
+  <meta property="og:description" content="Real-time foliar crop disease detection, agrochemical formulary viewer, and autonomous rover telemetry for Alliance University Lot 3 field trials.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Ctext x='50%25' y='54%25' font-size='36' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
   <title>AGRIVISION PRO | Foliar Pathology & Autonomous Telemetry Workstation</title>
   
-  <!-- Leaflet GIS & High-Performance Web Fonts -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  
+  <!-- Preconnect, DNS Prefetch & LCP Hero Preload -->
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//unpkg.com">
+  <link rel="dns-prefetch" href="//tile.openstreetmap.org">
+  <link rel="preload" as="image" href="sample_leaves/potato_late_blight.jpg" fetchpriority="high">
+
+  <!-- Leaflet GIS & High-Performance Web Fonts -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
@@ -581,9 +593,194 @@
       font-family: 'JetBrains Mono', monospace; font-size: 12px;
       display: none; z-index: 4000; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
     }
+  
+/* AGRIVISION 2027 UI REDESIGN — presentation layer only */
+:root, body.theme-obsidian {
+  --bg-base:#07110b; --bg-surface:rgba(9,25,15,.92); --bg-panel:rgba(13,34,21,.82);
+  --bg-panel-elevated:#112d1c; --bg-card:rgba(20,48,31,.72); --bg-card-hover:rgba(27,66,42,.86);
+  --bg-input:#0d2417; --border-subtle:rgba(167,243,208,.12); --border-accent:rgba(52,211,153,.38);
+  --border-glow:rgba(52,211,153,.28); --primary:#22c55e; --primary-bright:#4ade80;
+  --primary-dark:#15803d; --accent-cyan:#2dd4bf; --text-main:#f4fbf6; --text-muted:#a7c9b2; --text-dim:#6e987b;
+}
+body{
+  background:
+    radial-gradient(circle at 12% -10%,rgba(34,197,94,.14),transparent 30rem),
+    radial-gradient(circle at 92% 12%,rgba(45,212,191,.08),transparent 26rem),
+    var(--bg-base);
+  letter-spacing:-.01em;
+}
+header.top-navbar{
+  margin:14px 18px 0; padding:13px 18px; border:1px solid var(--border-subtle); border-radius:18px;
+  background:rgba(7,20,12,.82); box-shadow:0 16px 50px rgba(0,0,0,.22); top:10px;
+}
+.brand-icon-box{width:44px;height:44px;border-radius:14px;box-shadow:0 8px 24px rgba(34,197,94,.22)}
+.brand-title{font-size:19px;letter-spacing:-.5px}.brand-tag{color:var(--text-muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.pill-telemetry,.theme-select-wrap,.btn-icon-header{border-radius:12px;background:rgba(255,255,255,.035)}
+.contact-banner-strip{
+  margin:12px 18px 0!important;border-radius:14px!important;border:1px solid var(--border-subtle)!important;
+  background:linear-gradient(90deg,rgba(34,197,94,.07),rgba(45,212,191,.025))!important;
+}
+.dashboard-bento{
+  width:min(1500px,calc(100% - 36px))!important;margin:18px auto 42px!important;gap:16px!important;
+}
+.card-panel{
+  border:1px solid var(--border-subtle)!important;border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(17,42,26,.9),rgba(9,27,17,.78))!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.18)!important;overflow:hidden;
+}
+.card-panel:hover{border-color:rgba(74,222,128,.24)!important;transform:translateY(-1px);transition:.2s ease}
+.panel-head{padding:16px 18px!important;border-bottom:1px solid var(--border-subtle)!important;background:rgba(255,255,255,.018)!important}
+.panel-title{font-family:'Plus Jakarta Sans',sans-serif!important;font-size:13px!important;letter-spacing:.025em!important}
+.viewport-box{border-radius:16px!important;border:1px solid rgba(74,222,128,.18)!important;background:#020805!important}
+.action-control-card,.hw-card{
+  border-radius:16px!important;border:1px solid var(--border-subtle)!important;background:rgba(255,255,255,.028)!important;
+}
+.pathology-banner-card{
+  border-radius:18px!important;border:1px solid rgba(74,222,128,.2)!important;
+  background:linear-gradient(135deg,rgba(34,197,94,.11),rgba(45,212,191,.045))!important;
+}
+.btn-solid-primary{
+  border-radius:12px!important;background:linear-gradient(135deg,#22c55e,#16a34a)!important;
+  box-shadow:0 8px 22px rgba(34,197,94,.16)!important;font-weight:700!important;
+}
+.btn-outline-action,.input-field,.theme-select{border-radius:11px!important}
+.btn-outline-action:hover{background:rgba(74,222,128,.08)!important;border-color:rgba(74,222,128,.35)!important}
+.badge-tag{border-radius:999px!important;padding-left:9px!important;padding-right:9px!important}
+.hardware-grid{gap:12px!important}.spec-k{color:var(--text-dim)!important}.spec-v{font-weight:600!important}
+.dpad-cluster{filter:drop-shadow(0 12px 20px rgba(0,0,0,.2))}
+.btn-dir,.btn-halt{border-radius:13px!important}
+#map{border-radius:14px!important;overflow:hidden}
+#terminal-logs{border-radius:14px!important}
+.modal-box{border-radius:22px!important;border:1px solid var(--border-subtle)!important;box-shadow:0 30px 90px rgba(0,0,0,.45)!important}
+#toast{border-radius:14px!important}
+@media(max-width:900px){
+  header.top-navbar{margin:8px 8px 0;top:5px}.dashboard-bento{width:calc(100% - 16px)!important;margin:12px auto 30px!important}
+  .contact-banner-strip{margin:8px 8px 0!important}.header-actions-group{width:100%;justify-content:flex-start}
+  .pill-telemetry{flex:1;min-width:120px}.card-panel{border-radius:16px!important}
+}
+@media(max-width:600px){
+  header.top-navbar{padding:12px}.brand-tag{display:none}.brand-title{font-size:17px}
+  .header-actions-group{gap:7px}.pill-telemetry{padding:6px 8px}.dashboard-bento{gap:10px!important}
+  .panel-head{padding:13px 14px!important}.card-panel{box-shadow:0 10px 28px rgba(0,0,0,.16)!important}
+}
+
+
+/* AGRIVISION PRODUCT DASHBOARD V2 */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 72%);z-index:-1}
+.dashboard-bento{grid-template-columns:minmax(0,1.75fr) minmax(320px,.75fr)!important;align-items:start}
+.dashboard-bento>div:first-child,.dashboard-bento>div:last-child{gap:16px!important}
+.dashboard-bento>div:first-child:before{content:"AI CROP HEALTH COMMAND CENTER";display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--primary-bright);padding:4px 2px 0}
+.dashboard-bento>div:last-child:before{content:"ROVER & FIELD OPERATIONS";display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent-cyan);padding:4px 2px 0}
+.dashboard-bento>div:first-child>.card-panel:first-of-type{position:relative;border-color:rgba(74,222,128,.22)!important}
+.dashboard-bento>div:first-child>.card-panel:first-of-type:before{content:"01  SCAN & DIAGNOSE";position:absolute;right:18px;top:18px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--text-dim);z-index:2}
+.dashboard-bento>div:first-child>.card-panel:nth-of-type(2):before{content:"02  SENSOR HEALTH";display:block;padding:14px 18px 0;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--text-dim)}
+.dashboard-bento>div:first-child>.card-panel:nth-of-type(3):before{content:"03  TREATMENT KNOWLEDGE BASE";display:block;padding:14px 18px 0;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--text-dim)}
+.panel-head{min-height:54px}
+.panel-title>span:first-child{font-size:14px}
+.viewport-box{margin:0 16px!important;min-height:420px!important;box-shadow:inset 0 0 60px rgba(0,0,0,.4)}
+.viewport-box:after{content:"AI VISION ACTIVE";position:absolute;top:14px;left:14px;padding:6px 9px;border-radius:999px;background:rgba(5,20,11,.72);border:1px solid rgba(74,222,128,.25);font:700 9px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#86efac;backdrop-filter:blur(8px)}
+.action-control-card{margin:14px 16px!important;padding:14px!important}
+.pathology-banner-card{margin:0 16px 14px!important;padding:16px!important;box-shadow:inset 3px 0 0 #f59e0b}
+#pathology-title{font-size:16px!important;letter-spacing:-.02em}
+.hardware-grid{padding:0 16px 16px!important}
+.hw-card{padding:14px!important;min-height:116px;justify-content:space-between}
+.dashboard-bento>div:last-child>.card-panel{position:relative}
+.dashboard-bento>div:last-child>.card-panel .panel-head{background:linear-gradient(90deg,rgba(45,212,191,.045),transparent)!important}
+#map{height:285px!important}
+#advisory-search{min-height:42px}
+#advisory-tbody tr{transition:background .15s ease}
+#advisory-tbody tr:hover{background:rgba(74,222,128,.045)}
+.contact-banner-strip{max-width:calc(100% - 36px);width:1464px;margin:12px auto 0!important;padding:9px 14px!important}
+.contact-banner-strip:before{content:"ALERT ROUTING";font:800 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--primary-bright)}
+.brand-title:after{content:"LIVE";font:800 8px 'JetBrains Mono',monospace;letter-spacing:.08em;padding:4px 7px;border-radius:999px;color:#86efac;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.22)}
+@media(max-width:1100px){.dashboard-bento{grid-template-columns:1fr!important}.dashboard-bento>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;align-items:start}.dashboard-bento>div:last-child:before{grid-column:1/-1}.dashboard-bento>div:last-child>.card-panel:last-child{grid-column:1/-1}}
+@media(max-width:760px){.dashboard-bento>div:last-child{display:flex!important}.viewport-box{min-height:280px!important;margin:0 10px!important}.action-control-card,.pathology-banner-card{margin-left:10px!important;margin-right:10px!important}.hardware-grid{padding:0 10px 10px!important}.contact-banner-strip:before{display:none}}
+
+
+/* AGRIVISION FULL REBUILD 3 */
+.agri-command-hero{width:min(1464px,calc(100% - 36px));margin:18px auto 0;min-height:330px;padding:42px 46px;display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center;border:1px solid rgba(74,222,128,.18);border-radius:26px;background:radial-gradient(circle at 80% 10%,rgba(34,197,94,.18),transparent 38%),linear-gradient(135deg,#0c2416 0%,#07140c 58%,#06100a 100%);box-shadow:0 28px 80px rgba(0,0,0,.3);overflow:hidden;position:relative}
+.agri-command-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(74,222,128,.09);border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 55px rgba(74,222,128,.025),0 0 0 110px rgba(74,222,128,.018)}
+.agri-hero-copy{position:relative;z-index:1}.agri-eyebrow{font:800 10px 'JetBrains Mono',monospace;letter-spacing:.15em;color:#86efac;display:flex;align-items:center;gap:9px}.agri-eyebrow span{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 14px #22c55e}
+.agri-hero-copy h1{font:800 clamp(34px,4vw,58px)/1.02 'Plus Jakarta Sans',sans-serif;letter-spacing:-.055em;margin:14px 0;color:#f7fff9;max-width:760px}.agri-hero-copy h1 em{font-style:normal;color:#4ade80}.agri-hero-copy p{max-width:650px;color:#a9cbb4;font-size:14px;line-height:1.7;margin:0 0 24px}.agri-hero-actions{display:flex;gap:10px;flex-wrap:wrap}.agri-hero-actions button{padding:11px 16px!important;font-size:12px!important}
+.agri-hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}.agri-hero-stats>div{min-height:118px;padding:17px;border:1px solid rgba(167,243,208,.12);border-radius:17px;background:rgba(255,255,255,.035);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center}.agri-hero-stats span{font:700 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#6e987b}.agri-hero-stats strong{font:800 22px 'Plus Jakarta Sans',sans-serif;color:#fff;margin:5px 0}.agri-hero-stats small{font-size:10px;color:#86a990}.agri-hero-stats .agri-online{color:#4ade80;font-size:18px}
+.top-navbar{border-radius:16px!important}.dashboard-bento{margin-top:14px!important}
+@media(max-width:900px){.agri-command-hero{width:calc(100% - 16px);grid-template-columns:1fr;padding:30px 26px;gap:26px}.agri-hero-copy h1{font-size:40px}.agri-hero-stats{grid-template-columns:repeat(4,1fr)}.agri-hero-stats>div{min-height:95px}}
+@media(max-width:650px){.agri-command-hero{padding:26px 20px;border-radius:20px}.agri-hero-copy h1{font-size:34px}.agri-hero-stats{grid-template-columns:1fr 1fr}.agri-hero-stats>div{min-height:100px}}
+
+
+    /* AGRIVISION UX REFRESH 4 — accessible model picker, GPS state, performance */
+    .model-picker { position: relative; min-width: 250px; }
+    .model-picker-trigger { width: 100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; color:var(--text-main); background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:12px; cursor:pointer; transition:.2s ease; }
+    .model-picker-trigger:hover, .model-picker-trigger[aria-expanded="true"] { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent); }
+    .model-picker-copy { display:flex; flex-direction:column; text-align:left; min-width:0; }
+    .model-picker-copy strong { font:700 12px 'Plus Jakarta Sans',sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .model-picker-copy small { color:var(--text-muted); font:500 10px 'JetBrains Mono',monospace; margin-top:2px; }
+    .model-picker-menu { position:absolute; z-index:1200; top:calc(100% + 8px); right:0; width:min(390px,90vw); padding:8px; display:none; background:var(--bg-panel-elevated); border:1px solid var(--border-subtle); border-radius:14px; box-shadow:0 24px 60px rgba(0,0,0,.45); backdrop-filter:blur(18px); }
+    .model-picker-menu.open { display:grid; gap:6px; animation:menuIn .16s ease-out; }
+    @keyframes menuIn { from { opacity:0; transform:translateY(-6px) scale(.98); } }
+    .model-option { display:grid; grid-template-columns:38px 1fr auto; align-items:center; gap:10px; width:100%; padding:10px; color:var(--text-main); background:transparent; border:1px solid transparent; border-radius:10px; cursor:pointer; text-align:left; }
+    .model-option:hover { background:var(--bg-card-hover); border-color:var(--border-subtle); }
+    .model-option.active { background:var(--badge-bg); border-color:var(--border-accent); }
+    .model-icon { display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--bg-card); font-size:18px; }
+    .model-option-copy strong { display:block; font:700 12px 'Plus Jakarta Sans',sans-serif; }
+    .model-option-copy small { color:var(--text-muted); font:500 9.5px 'JetBrains Mono',monospace; }
+    .model-metrics { text-align:right; font:600 9px 'JetBrains Mono',monospace; color:var(--primary-bright); }
+    .location-toolbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .gps-state { display:inline-flex; align-items:center; gap:7px; padding:6px 9px; border-radius:999px; background:var(--bg-card); color:var(--text-muted); font:600 10px 'JetBrains Mono',monospace; }
+    .gps-state::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--text-dim); }
+    .gps-state.loading::before { background:var(--accent-amber); box-shadow:0 0 0 5px color-mix(in srgb,var(--accent-amber) 15%,transparent); animation:gpsPulse 1.1s infinite; }
+    .gps-state.live::before { background:var(--primary-bright); box-shadow:0 0 0 5px color-mix(in srgb,var(--primary) 15%,transparent); }
+    .gps-state.error::before { background:var(--accent-rose); }
+    @keyframes gpsPulse { 50% { opacity:.35; } }
+    .location-summary { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:14px; background:var(--bg-card); padding:10px 14px; border-radius:10px; border:1px solid var(--border-subtle); font:11px 'JetBrains Mono',monospace; }
+    .location-summary .gps-label { color:var(--text-muted); }
+    .location-help { color:var(--text-muted); font-size:10px; line-height:1.45; }
+    @media (max-width:760px) {
+      .panel-title { flex-wrap:wrap; }
+      .model-picker { min-width:100%; order:3; }
+      .location-summary { grid-template-columns:1fr; gap:5px; }
+      .location-toolbar { width:100%; }
+      .location-toolbar .btn-solid-primary { flex:1; }
+    }
+
+    /* AGRIVISION PERFORMANCE & ACCESSIBILITY PASS 5 */
+    html { scroll-behavior:smooth; }
+    .skip-link { position:fixed; left:12px; top:12px; z-index:99999; transform:translateY(-160%); padding:10px 14px; border-radius:10px; background:var(--primary); color:#04130b; font:700 12px 'Plus Jakarta Sans',sans-serif; }
+    .skip-link:focus { transform:translateY(0); }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:3px solid color-mix(in srgb,var(--primary-bright) 75%,white); outline-offset:3px; }
+    .dashboard-bento .card-panel { content-visibility:auto; contain-intrinsic-size:auto 560px; }
+    .advisory-results-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; color:var(--text-muted); font:600 10px 'JetBrains Mono',monospace; }
+    .advisory-load-more { padding:7px 12px; border:1px solid var(--border-accent); border-radius:9px; background:var(--badge-bg); color:var(--primary-bright); font:700 10px 'JetBrains Mono',monospace; cursor:pointer; }
+    .advisory-load-more[hidden] { display:none; }
+    img { max-width:100%; }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+
   </style>
 </head>
 <body class="theme-obsidian">
+  <a class="skip-link" href="#main-dashboard">Skip to dashboard</a>
+
+  <section class="agri-command-hero">
+    <div class="agri-hero-copy">
+      <div class="agri-eyebrow"><span></span> AGRIVISION • AI FIELD INTELLIGENCE</div>
+      <h1>See crop disease.<br><em>Act before it spreads.</em></h1>
+      <p>Real-time foliar disease detection, treatment guidance and autonomous rover telemetry in one field-ready command center.</p>
+      <div class="agri-hero-actions">
+        <button class="btn-solid-primary" onclick="document.getElementById('leaf-photo-input').click()">🌿 Scan a Leaf</button>
+        <button class="btn-outline-action" onclick="document.getElementById('viewport').scrollIntoView({behavior:'smooth',block:'center'})">◉ Open Live Vision</button>
+      </div>
+    </div>
+    <div class="agri-hero-stats">
+      <div><span>AI MODEL</span><strong>YOLOv8</strong><small>Edge inference</small></div>
+      <div><span>CROP LIBRARY</span><strong>113</strong><small>Pathology remedies</small></div>
+      <div><span>ROVER LINK</span><strong class="agri-online">ONLINE</strong><small>Field telemetry</small></div>
+      <div><span>VISION</span><strong>15.2 FPS</strong><small>Live processing</small></div>
+    </div>
+  </section>
+
 
   <header class="top-navbar">
     <div class="brand-wrap">
@@ -645,7 +842,7 @@
           <span style="color: var(--text-dim);">16:25 IST</span>
         </div>
         <div style="color: var(--text-muted); margin-top:2px;">Prescribed: Mancozeb 75% WP @ 2.5g/L</div>
-        <div style="color: var(--primary-bright); font-size: 11px; margin-top: 2px;" id="notif-first-target">Target: harikant4880@gmail.com</div>
+        <div style="color: var(--primary-bright); font-size: 11px; margin-top: 2px;" id="notif-first-target">Target: </div>
       </div>
     </div>
   </div>
@@ -654,9 +851,9 @@
     <div class="contact-display-item">
       <span>📡 Real-Time Alert Target:</span>
       <span>Email:</span>
-      <strong style="color: #fff;" id="curr-email-display">harikant4880@gmail.com</strong>
+      <strong style="color: #fff;" id="curr-email-display"></strong>
       <span style="margin-left: 8px;">| Mobile:</span>
-      <strong style="color: #fff;" id="curr-phone-display">+91 98450 12849</strong>
+      <strong style="color: #fff;" id="curr-phone-display"></strong>
     </div>
 
     <div style="display: flex; gap: 10px; align-items: center;">
@@ -676,20 +873,20 @@
     </div>
   </div>
 
-  <main class="dashboard-bento">
+  <main class="dashboard-bento" id="main-dashboard">
     <div style="display: flex; flex-direction: column; gap: 20px;">
       <section class="card-panel">
         <div class="panel-head">
           <div class="panel-title">
             <span>Computer Vision Viewport</span>
             <span class="badge-tag" id="active-model-badge">YOLOv8n-Foliar</span>
-            <select id="ai-model-selector" class="input-field" style="width: auto; padding: 4px 10px; font-size: 11px; border-radius: 9999px;" onchange="switchAIModel(this.value)" title="Switch active AI pathology detection model">
-              <option value="yolov8n">YOLOv8n-Foliar (Edge Nano • 15.2 FPS)</option>
-              <option value="yolov8s">YOLOv8s-Foliar (Balanced Small • 11.8 FPS)</option>
-              <option value="yolov8m">YOLOv8m-Pathology (High Precision • 7.4 FPS)</option>
-              <option value="mobilenetv2">MobileNetV2-SSD (Ultra-Light • 24.0 FPS)</option>
-              <option value="efficientnet">EfficientNet-B0 (Deep Classifier • 9.6 FPS)</option>
-            </select>
+            <div class="model-picker" id="model-picker">
+              <button class="model-picker-trigger" id="model-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="toggleModelPicker()" title="Choose the AI model">
+                <span class="model-picker-copy"><strong id="model-picker-name">YOLOv8n-Foliar</strong><small id="model-picker-detail">Edge Nano • Real-Time Rover</small></span>
+                <span aria-hidden="true">⌄</span>
+              </button>
+              <div class="model-picker-menu" id="model-picker-menu" role="listbox" aria-label="AI detection model"></div>
+            </div>
           </div>
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--primary-bright);" id="feed-status">
             ● LIVE STREAM | 15.2 FPS (DVP 10MHz)
@@ -744,7 +941,7 @@
 
         <div class="pathology-banner-card" id="pathology-banner">
           <div style="display: flex; align-items: center; gap: 14px; flex: 1; min-width: 260px;">
-            <img id="pathology-med-img" src="medicine_images/metalaxyl_mancozeb_mz.jpg" alt="Prescribed Medicine" onclick="openMedicineViewer(currentDiagnosis.medImg)" title="Click to inspect medicine image &amp; dosage" style="width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 2px solid var(--border-accent); background: #fff; flex-shrink: 0; cursor: pointer;">
+            <img id="pathology-med-img" src="medicine_images/metalaxyl_mancozeb_mz.jpg" alt="Prescribed Medicine" width="64" height="64" decoding="async" onclick="openMedicineViewer(currentDiagnosis.medImg)" title="Click to inspect medicine image &amp; dosage" style="width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 2px solid var(--border-accent); background: #fff; flex-shrink: 0; cursor: pointer;">
             <div>
               <div style="font-family:'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: #fca5a5;" id="pathology-title">
                 ⚠️ PATHOLOGY DETECTED: Potato Late Blight
@@ -844,7 +1041,7 @@
               <span class="badge-tag" style="background:rgba(16,185,129,0.15); color:var(--primary-bright);" id="card-wifi-sec-badge">WPA3-SAE</span>
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:17px; font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="card-wifi-ssid-display">
-              Agrivision_Field_Rover
+              AGRIVISION_ROVER
             </div>
             <div style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between;">
               <span>Integrity: <strong style="color:var(--primary-bright);" id="card-wifi-integ-score">92/100</strong></span>
@@ -866,8 +1063,8 @@
         </div>
 
         <div style="display: flex; gap: 8px;">
-          <input type="text" id="advisory-search" placeholder="Search crop, disease or fungicide (e.g. Mancozeb, Potato, Rust)..." class="input-field" oninput="filterAdvisory()">
-          <select id="advisory-cat" class="input-field" style="width: 220px;" onchange="filterAdvisory()">
+          <input type="text" id="advisory-search" placeholder="Search crop, disease or fungicide (e.g. Mancozeb, Potato, Rust)..." class="input-field" oninput="scheduleAdvisoryFilter()" aria-label="Search crop advisory">
+          <select id="advisory-cat" class="input-field" style="width: 220px;" onchange="filterAdvisory()" aria-label="Filter advisory category">
             <option value="ALL">All Categories (113 entries)</option>
             <option value="Vegetables">Vegetables</option>
             <option value="Pulses & Oilseeds">Pulses &amp; Oilseeds</option>
@@ -878,7 +1075,7 @@
           </select>
         </div>
 
-        <div style="max-height: 220px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 10px; margin-top: 10px;">
+        <div style="max-height: 320px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 10px; margin-top: 10px;" tabindex="0" aria-label="Crop treatment results">
           <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
             <thead>
               <tr style="background: var(--bg-card); position: sticky; top: 0; border-bottom: 1px solid var(--border-subtle);">
@@ -893,6 +1090,10 @@
             </thead>
             <tbody id="advisory-tbody"></tbody>
           </table>
+        </div>
+        <div class="advisory-results-bar" aria-live="polite">
+          <span id="advisory-count">Loading crop advisory…</span>
+          <button type="button" class="advisory-load-more" id="advisory-load-more" onclick="loadMoreAdvisory()">Show more results</button>
         </div>
       </section>
     </div>
@@ -937,17 +1138,22 @@
         <div class="panel-head">
           <div class="panel-title">
             <span>Real-Time Field Location</span>
-            <span class="badge-tag">Alliance Lot 3 GPS</span>
+            <span class="badge-tag">Device GPS</span>
           </div>
-          <button class="btn-solid-primary" style="padding:5px 12px; font-size:11px;" onclick="startRealtimeTracking()">
-            📍 Live GPS Lock
-          </button>
+          <div class="location-toolbar">
+            <span class="gps-state" id="gps-state" role="status" aria-live="polite">Ready to locate</span>
+            <button class="btn-solid-primary" id="gps-button" style="padding:7px 12px;font-size:11px;" onclick="startRealtimeTracking(true)">
+              📍 Use My Location
+            </button>
+          </div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; background:var(--bg-card); padding:8px 14px; border-radius:8px; border:1px solid var(--border-subtle); font-family:'JetBrains Mono', monospace; font-size:11px;">
-          <div>GPS: <strong style="color:var(--primary-bright);" id="gps-coords">12.82580° N, 77.71260° E</strong></div>
-          <div>Accuracy: <span style="color:var(--accent-cyan);" id="gps-acc">±2.4 m</span></div>
+        <div class="location-summary">
+          <div><span class="gps-label">Coordinates</span><br><strong style="color:var(--primary-bright);" id="gps-coords">Waiting for device location…</strong></div>
+          <div><span class="gps-label">Accuracy</span><br><span style="color:var(--accent-cyan);" id="gps-acc">—</span></div>
+          <div><span class="gps-label">Last update</span><br><span id="gps-updated">—</span></div>
         </div>
+        <div class="location-help" id="gps-help">Location works on HTTPS. When prompted, choose “Allow while using this site”. Your coordinates stay in this browser.</div>
 
         <div id="map" style="width:100%; height:240px; border-radius:12px; border:1px solid var(--border-subtle);"></div>
       </section>
@@ -987,12 +1193,12 @@
 
       <div style="display:flex; flex-direction:column; gap:6px;">
         <label style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim);">Target Email Address:</label>
-        <input type="email" id="edit-email-input" class="input-field" value="harikant4880@gmail.com">
+        <input type="email" id="edit-email-input" class="input-field" value="">
       </div>
 
       <div style="display:flex; flex-direction:column; gap:6px;">
         <label style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim);">Target Mobile Number (SMS / WhatsApp):</label>
-        <input type="text" id="edit-phone-input" class="input-field" value="+91 98450 12849">
+        <input type="text" id="edit-phone-input" class="input-field" value="">
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
@@ -1013,7 +1219,7 @@
       </div>
 
       <div style="font-size:12px; color:var(--text-muted);">
-        Recipient: <strong style="color:var(--primary-bright);" id="modal-target-email">harikant4880@gmail.com</strong> | Phone: <strong style="color:#fff;" id="modal-target-phone">+91 98450 12849</strong>
+        Recipient: <strong style="color:var(--primary-bright);" id="modal-target-email"></strong> | Phone: <strong style="color:#fff;" id="modal-target-phone"></strong>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:4px;">
@@ -1067,7 +1273,7 @@
 
           <div class="spec-kv-row">
             <span class="spec-k">SSID (Broadcast):</span>
-            <span class="spec-v" id="wifi-modal-ssid" style="color:var(--primary-bright);">Agrivision_Field_Rover</span>
+            <span class="spec-v" id="wifi-modal-ssid" style="color:var(--primary-bright);">AGRIVISION_ROVER</span>
           </div>
           <div class="spec-kv-row">
             <span class="spec-k">BSSID (AP MAC):</span>
@@ -1119,7 +1325,7 @@
               <span id="pwd-visible-btn" onclick="togglePasswordVisibility()" style="cursor:pointer; color:var(--primary-bright); font-weight:600;">👁️ Show</span>
             </div>
             <div style="position:relative;">
-              <input type="password" id="wifi-pass-input" class="input-field" value="agrivision2026" oninput="onWifiPasswordInput(this.value)" style="letter-spacing: 1px;">
+              <input type="password" id="wifi-pass-input" class="input-field" value="" oninput="onWifiPasswordInput(this.value)" style="letter-spacing: 1px;">
             </div>
           </div>
 
@@ -1187,7 +1393,7 @@
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
           <div>
             <label style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim);">Rover SSID Name:</label>
-            <input type="text" id="edit-wifi-ssid" class="input-field" value="Agrivision_Field_Rover" style="margin-top:4px;">
+            <input type="text" id="edit-wifi-ssid" class="input-field" value="AGRIVISION_ROVER" style="margin-top:4px;">
           </div>
           <div>
             <label style="font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--text-dim);">Generate Suggested Strong Password:</label>
@@ -1229,7 +1435,7 @@
 
       <div style="display:grid; grid-template-columns: 1fr 1.15fr; gap:16px; align-items:center;">
         <div style="background:#fff; border-radius:12px; border:2px solid var(--border-accent); padding:10px; display:flex; align-items:center; justify-content:center; min-height:240px;">
-          <img id="med-viewer-img" src="medicine_images/metalaxyl_mancozeb_mz.jpg" alt="Medicine Preview" style="max-width:100%; max-height:260px; object-fit:contain; border-radius:8px;">
+          <img id="med-viewer-img" src="medicine_images/metalaxyl_mancozeb_mz.jpg" alt="Medicine Preview" decoding="async" style="max-width:100%; max-height:260px; object-fit:contain; border-radius:8px;">
         </div>
         <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:8px;">
           <div id="med-viewer-name" style="font-family:'Plus Jakarta Sans', sans-serif; font-size:16px; font-weight:800; color:var(--primary-bright);">METALAXYL + MANCOZEB</div>
@@ -2985,10 +3191,10 @@
       }
     }));
 
-    let userEmail = localStorage.getItem("agri_user_email") || "harikant4880@gmail.com";
-    let userPhone = localStorage.getItem("agri_user_phone") || "+91 98450 12849";
-    let wifiSSID = localStorage.getItem("agri_wifi_ssid") || "Agrivision_Field_Rover";
-    let wifiPass = localStorage.getItem("agri_wifi_pass") || "agrivision2026";
+    let userEmail = localStorage.getItem("agri_user_email") || "";
+    let userPhone = localStorage.getItem("agri_user_phone") || "";
+    let wifiSSID = localStorage.getItem("agri_wifi_ssid") || "AGRIVISION_ROVER";
+    let wifiPass = localStorage.getItem("agri_wifi_pass") || "";
     let wifiPassVisible = false;
     let sampleIdx = Math.max(0, samples.findIndex(s => s.sno === 28));
     let confidence = 0.85;
@@ -3003,12 +3209,17 @@
     let currentPWM = 191;
     let roverLat = 12.8258, roverLng = 77.7126;
     let map, marker, pathLine;
+    let geolocationWatchId = null;
     let path = [[roverLat, roverLng]];
     let logs = [];
     let customUploaded = false;
     let autoSpeakEnabled = false;
     let autoDispatchEnabled = true;
     let notificationCount = 1;
+    let advisoryRenderData = [];
+    let advisoryVisibleCount = 20;
+    let advisoryFilterTimer = null;
+    let sceneRenderToken = 0;
 
     let currentDiagnosis = {
       crop: "Potato",
@@ -3027,6 +3238,7 @@
       populateExcelCropSelector();
       renderAdvisory(diseases);
       setMailDispatchMode(true, true);
+      renderModelPicker();
       switchAIModel(activeModelKey, true);
       initMap();
       renderScene();
@@ -3037,6 +3249,7 @@
       logEvent("CONFIG", `Real-time destination: ${userEmail} | ${userPhone}`, "safe");
 
       setInterval(() => {
+        if (document.hidden) return;
         const dist = (40 + (Math.random() * 6 - 3)).toFixed(1);
         document.getElementById("sonar-dist").innerText = dist;
         document.getElementById("wifi-rssi").innerText = (-58 + Math.floor(Math.random() * 3 - 1)) + " dBm";
@@ -3445,19 +3658,51 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       });
     }
 
+    function renderModelPicker() {
+      const menu = document.getElementById("model-picker-menu");
+      if (!menu) return;
+      const icons = { yolov8n:"⚡", yolov8s:"⚖️", yolov8m:"🎯", mobilenetv2:"🔋", efficientnet:"🔬" };
+      menu.innerHTML = Object.entries(AI_MODELS).map(([key, m]) => `
+        <button type="button" class="model-option ${key === activeModelKey ? "active" : ""}" role="option" aria-selected="${key === activeModelKey}" onclick="switchAIModel('${key}')">
+          <span class="model-icon">${icons[key] || "🧠"}</span>
+          <span class="model-option-copy"><strong>${m.name}</strong><small>${m.desc}</small></span>
+          <span class="model-metrics">${m.fps} FPS<br>${m.latency} ms</span>
+        </button>`).join("");
+    }
+
+    function toggleModelPicker(force) {
+      const menu = document.getElementById("model-picker-menu");
+      const trigger = document.getElementById("model-picker-trigger");
+      if (!menu || !trigger) return;
+      const open = typeof force === "boolean" ? force : !menu.classList.contains("open");
+      menu.classList.toggle("open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+    }
+
+    document.addEventListener("click", (event) => {
+      const picker = document.getElementById("model-picker");
+      if (picker && !picker.contains(event.target)) toggleModelPicker(false);
+    });
+
     function switchAIModel(modelKey, silent = false) {
       const m = AI_MODELS[modelKey] || AI_MODELS.yolov8n;
-      activeModelKey = modelKey;
+      activeModelKey = AI_MODELS[modelKey] ? modelKey : "yolov8n";
       localStorage.setItem("agri_ai_model", activeModelKey);
-      const sel = document.getElementById("ai-model-selector");
-      if (sel) sel.value = activeModelKey;
       const badge = document.getElementById("active-model-badge");
       if (badge) badge.innerText = m.name;
+      const name = document.getElementById("model-picker-name");
+      const detail = document.getElementById("model-picker-detail");
+      if (name) name.innerText = m.name;
+      if (detail) detail.innerText = `${m.desc} • ${m.fps} FPS`;
+      const feed = document.getElementById("feed-status");
+      if (feed) feed.innerText = `● LIVE STREAM | ${m.fps.toFixed(1)} FPS • ${m.latency.toFixed(1)} ms`;
       const latEl = document.getElementById("edge-lat");
       if (latEl) latEl.innerText = m.latency.toFixed(1);
+      renderModelPicker();
+      toggleModelPicker(false);
       if (!silent) {
         logEvent("MODEL-SWITCH", `Loaded ${m.name} (${m.desc}) @ ${m.fps} FPS / ${m.latency} ms`, "safe");
-        showToast(`🧠 Model Switched: ${m.name}`);
+        showToast(`🧠 Active model: ${m.name}`);
         renderScene(false);
       }
     }
@@ -3486,8 +3731,11 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       const canvas = document.getElementById("cvCanvas");
       const ctx = canvas.getContext("2d");
 
+      const renderToken = ++sceneRenderToken;
       const leafImage = new Image();
+      leafImage.decoding = "async";
       leafImage.onload = () => {
+        if (renderToken !== sceneRenderToken) return;
         ctx.fillStyle = "#020604";
         ctx.fillRect(0, 0, 960, 540);
         const scale = Math.min(960 / leafImage.width, 540 / leafImage.height);
@@ -3502,14 +3750,12 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       const bboxBox = document.getElementById("bbox-container");
       bboxBox.innerHTML = "";
       if (s.box.conf >= confidence) {
-        const scaleX = bboxBox.clientWidth / 960;
-        const scaleY = bboxBox.clientHeight / 540;
         const div = document.createElement("div");
         div.className = "bbox";
-        div.style.left = (s.box.x * scaleX) + "px";
-        div.style.top = (s.box.y * scaleY) + "px";
-        div.style.width = (s.box.w * scaleX) + "px";
-        div.style.height = (s.box.h * scaleY) + "px";
+        div.style.left = ((s.box.x / 960) * 100).toFixed(2) + "%";
+        div.style.top = ((s.box.y / 540) * 100).toFixed(2) + "%";
+        div.style.width = ((s.box.w / 960) * 100).toFixed(2) + "%";
+        div.style.height = ((s.box.h / 540) * 100).toFixed(2) + "%";
         div.innerHTML = `<div class="bbox-tag">${s.box.label} ${(s.box.conf*100).toFixed(0)}%</div>`;
         bboxBox.appendChild(div);
       }
@@ -3658,16 +3904,14 @@ Timestamp: ${new Date().toLocaleString()} IST`;
 
           const bboxBox = document.getElementById("bbox-container");
           bboxBox.innerHTML = "";
-          const scaleX = bboxBox.clientWidth / 960;
-          const scaleY = bboxBox.clientHeight / 540;
 
           if (match.severity !== "HEALTHY") {
             const div = document.createElement("div");
             div.className = "bbox";
-            div.style.left = (stats.box.x * scaleX) + "px";
-            div.style.top = (stats.box.y * scaleY) + "px";
-            div.style.width = (stats.box.w * scaleX) + "px";
-            div.style.height = (stats.box.h * scaleY) + "px";
+            div.style.left = ((stats.box.x / 960) * 100).toFixed(2) + "%";
+            div.style.top = ((stats.box.y / 540) * 100).toFixed(2) + "%";
+            div.style.width = ((stats.box.w / 960) * 100).toFixed(2) + "%";
+            div.style.height = ((stats.box.h / 540) * 100).toFixed(2) + "%";
             div.innerHTML = `<div class="bbox-tag">${match.disease.split("(")[0]} ${detConf}%</div>`;
             bboxBox.appendChild(div);
           }
@@ -3721,33 +3965,91 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       logEvent("STORAGE", `Snapshot saved for ${currentDiagnosis.crop}`, "safe");
     }
 
-    function startRealtimeTracking() {
-      if ("geolocation" in navigator) {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            roverLat = pos.coords.latitude;
-            roverLng = pos.coords.longitude;
-            updateMap(roverLat, roverLng, pos.coords.accuracy);
-            logEvent("GPS", `Browser location locked: ${roverLat.toFixed(5)}, ${roverLng.toFixed(5)}`, "safe");
-            showToast("📍 Real-time Location Locked!");
-          },
-          () => {
-            roverLat = 12.8258; roverLng = 77.7126;
-            updateMap(roverLat, roverLng, 3.5);
-          },
-          { enableHighAccuracy: true }
-        );
+    function setGPSState(state, message, help) {
+      const stateEl = document.getElementById("gps-state");
+      const helpEl = document.getElementById("gps-help");
+      if (stateEl) {
+        stateEl.className = `gps-state ${state || ""}`.trim();
+        stateEl.textContent = message;
       }
+      if (helpEl && help) helpEl.textContent = help;
+    }
+
+    function geolocationErrorMessage(error) {
+      if (!error) return "Location could not be retrieved.";
+      if (error.code === 1) return "Location permission was denied. Enable Location for this site in browser settings, then retry.";
+      if (error.code === 2) return "Your device could not determine its location. Check GPS, Wi-Fi, or mobile data.";
+      if (error.code === 3) return "Location request timed out. Move near a window or enable device GPS, then retry.";
+      return "Location could not be retrieved.";
+    }
+
+    async function startRealtimeTracking(userInitiated = false) {
+      if (!window.isSecureContext) {
+        setGPSState("error", "HTTPS required", "Live location is blocked on insecure pages. Open the HTTPS deployment and retry.");
+        return;
+      }
+      if (!("geolocation" in navigator)) {
+        setGPSState("error", "GPS unavailable", "This browser or device does not support geolocation.");
+        return;
+      }
+
+      if (geolocationWatchId !== null) {
+        navigator.geolocation.clearWatch(geolocationWatchId);
+        geolocationWatchId = null;
+      }
+
+      setGPSState("loading", "Locating device…", "Waiting for a precise GPS fix. This can take a few seconds.");
+      const button = document.getElementById("gps-button");
+      if (button) { button.disabled = true; button.textContent = "⌛ Locating…"; }
+
+      const onSuccess = (pos) => {
+        updateMap(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+        setGPSState("live", "Live tracking", `GPS active • ${pos.coords.accuracy.toFixed(0)} m accuracy • coordinates stay on this device.`);
+        if (button) { button.disabled = false; button.textContent = "↻ Refresh Location"; }
+        logEvent("GPS", `Device location: ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)} ±${pos.coords.accuracy.toFixed(0)}m`, "safe");
+        if (userInitiated) { showToast("📍 Live location connected"); userInitiated = false; }
+      };
+
+      const onError = (error) => {
+        const message = geolocationErrorMessage(error);
+        setGPSState("error", error && error.code === 1 ? "Permission blocked" : "Location unavailable", message);
+        if (button) { button.disabled = false; button.textContent = "↻ Retry Location"; }
+        logEvent("GPS", message, "warn");
+        if (userInitiated) showToast("⚠️ " + message);
+      };
+
+      try {
+        if (navigator.permissions && navigator.permissions.query) {
+          const permission = await navigator.permissions.query({ name: "geolocation" });
+          if (permission.state === "denied") {
+            onError({ code: 1 });
+            return;
+          }
+        }
+      } catch (_) {}
+
+      geolocationWatchId = navigator.geolocation.watchPosition(onSuccess, onError, {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 10000
+      });
     }
 
     function updateMap(lat, lng, acc) {
       roverLat = lat; roverLng = lng;
+      if (!map || !marker || !pathLine) return;
       marker.setLatLng([lat, lng]);
-      path.push([lat, lng]);
-      pathLine.setLatLngs(path);
-      map.setView([lat, lng], 18);
-      document.getElementById("gps-coords").innerText = `${lat.toFixed(5)}° N, ${lng.toFixed(5)}° E`;
-      document.getElementById("gps-acc").innerText = `±${acc.toFixed(1)} m`;
+      const previous = path[path.length - 1];
+      if (!previous || Math.abs(previous[0] - lat) + Math.abs(previous[1] - lng) > 0.00001) {
+        path.push([lat, lng]);
+        if (path.length > 120) path.shift();
+        pathLine.setLatLngs(path);
+      }
+      map.setView([lat, lng], Math.max(map.getZoom(), 17));
+      document.getElementById("gps-coords").innerText = `${Math.abs(lat).toFixed(5)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lng).toFixed(5)}° ${lng >= 0 ? "E" : "W"}`;
+      document.getElementById("gps-acc").innerText = Number.isFinite(acc) ? `±${acc.toFixed(1)} m` : "—";
+      const updated = document.getElementById("gps-updated");
+      if (updated) updated.innerText = new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit", second:"2-digit" });
     }
 
     function initMap() {
@@ -3837,25 +4139,39 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       showToast("💾 CSV Exported.");
     }
 
-    function renderAdvisory(data) {
+    function renderAdvisory(data, reset = true) {
+      if (reset) {
+        advisoryRenderData = data;
+        advisoryVisibleCount = 20;
+      }
       const tbody = document.getElementById("advisory-tbody");
+      const visible = advisoryRenderData.slice(0, advisoryVisibleCount);
+      const fragment = document.createDocumentFragment();
       tbody.innerHTML = "";
-      data.forEach(d => {
+      visible.forEach(d => {
         const idx = diseases.findIndex(x => x.sno === d.sno);
         const tr = document.createElement("tr");
         tr.style.cursor = "pointer";
         tr.title = "Click to load this crop's plant image for detection";
+        tr.tabIndex = 0;
+        tr.setAttribute("aria-label", `${d.crop}: ${d.disease}`);
         tr.onclick = () => selectExcelCrop(idx);
+        tr.onkeydown = (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectExcelCrop(idx);
+          }
+        };
         tr.innerHTML = `
           <td style="padding:8px 12px; font-family:'JetBrains Mono', monospace; color:var(--text-dim);">${d.sno}</td>
-          <td style="padding:6px 12px;"><img src="${d.leafImg}" alt="${d.crop}" style="width:48px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border-subtle);"></td>
+          <td style="padding:6px 12px;"><img src="${d.leafImg}" alt="" loading="lazy" decoding="async" width="48" height="32" style="width:48px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border-subtle);"></td>
           <td style="padding:8px 12px; font-weight:600; color:var(--primary-bright);">${d.crop}</td>
           <td style="padding:8px 12px;"><strong>${d.disease}</strong><div style="font-size:10px; color:var(--text-dim);">${d.pathogen}</div></td>
           <td style="padding:8px 12px; color:var(--text-dim);">${d.height}</td>
           <td style="padding:8px 12px;">${d.symptoms}</td>
           <td style="padding:8px 12px;">
             <div style="display:flex; align-items:center; gap:8px;">
-              <img src="${d.medImg}" alt="${d.medName}" onclick="event.stopPropagation(); openMedicineViewer('${d.medImg}');" title="Click to view medicine image" style="width:32px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border-accent); background:#fff; flex-shrink:0; cursor:pointer;">
+              <img src="${d.medImg}" alt="${d.medName}" loading="lazy" decoding="async" width="32" height="32" onclick="event.stopPropagation(); openMedicineViewer('${d.medImg}');" title="Click to view medicine image" style="width:32px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border-accent); background:#fff; flex-shrink:0; cursor:pointer;">
               <div>
                 <div style="color:var(--primary-bright); font-weight:600;">${d.pesticides}</div>
                 <div style="font-size:10px; color:var(--text-dim);">${d.medGroup}</div>
@@ -3863,19 +4179,45 @@ Timestamp: ${new Date().toLocaleString()} IST`;
             </div>
           </td>
         `;
-        tbody.appendChild(tr);
+        fragment.appendChild(tr);
       });
+      tbody.appendChild(fragment);
+      const count = document.getElementById("advisory-count");
+      const more = document.getElementById("advisory-load-more");
+      if (count) count.textContent = advisoryRenderData.length
+        ? `Showing ${visible.length} of ${advisoryRenderData.length} remedies`
+        : "No matching remedies found";
+      if (more) {
+        more.hidden = visible.length >= advisoryRenderData.length;
+        more.textContent = `Show ${Math.min(20, advisoryRenderData.length - visible.length)} more`;
+      }
+    }
+
+    function loadMoreAdvisory() {
+      advisoryVisibleCount += 20;
+      renderAdvisory(advisoryRenderData, false);
+    }
+
+    function scheduleAdvisoryFilter() {
+      clearTimeout(advisoryFilterTimer);
+      advisoryFilterTimer = setTimeout(filterAdvisory, 160);
+    }
+
+    let filterTimer = null;
+    function debouncedFilterAdvisory() {
+      clearTimeout(filterTimer);
+      filterTimer = setTimeout(filterAdvisory, 120);
     }
 
     function filterAdvisory() {
-      const q = document.getElementById("advisory-search").value.toLowerCase();
+      const q = document.getElementById("advisory-search").value.trim().toLowerCase();
       const cat = document.getElementById("advisory-cat").value;
       const filtered = diseases.filter(d => {
         const mCat = cat === "ALL" || d.category === cat;
-        const mQ = !q || d.crop.toLowerCase().includes(q) || d.disease.toLowerCase().includes(q) || d.pesticides.toLowerCase().includes(q);
-        return mCat && mQ;
+        const searchable = `${d.crop} ${d.disease} ${d.pesticides} ${d.symptoms}`.toLowerCase();
+        return mCat && (!q || searchable.includes(q));
       });
-      renderAdvisory(filtered);
+      renderAdvisory(filtered, true);
     }
 
     const MEDICINES_GALLERY = [
@@ -3935,7 +4277,7 @@ Timestamp: ${new Date().toLocaleString()} IST`;
         btn.onclick = () => { medViewerIdx = idx; renderMedicineViewer(); };
         btn.title = item.name;
         btn.style.cssText = `flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:4px; padding:5px; border-radius:8px; cursor:pointer; background:${idx === medViewerIdx ? "rgba(16,185,129,0.2)" : "var(--bg-card)"}; border:2px solid ${idx === medViewerIdx ? "var(--primary-bright)" : "var(--border-subtle)"}; width:78px;`;
-        btn.innerHTML = `<img src="${item.img}" alt="${item.name}" style="width:52px; height:44px; object-fit:cover; border-radius:6px; background:#fff;"><span style="font-family:'JetBrains Mono', monospace; font-size:9px; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:68px;">${item.name.split(" ")[0]}</span>`;
+        btn.innerHTML = `<img src="${item.img}" alt="${item.name}" width="52" height="44" loading="lazy" decoding="async" style="width:52px; height:44px; object-fit:cover; border-radius:6px; background:#fff;"><span style="font-family:'JetBrains Mono', monospace; font-size:9px; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:68px;">${item.name.split(" ")[0]}</span>`;
         strip.appendChild(btn);
       });
     }
