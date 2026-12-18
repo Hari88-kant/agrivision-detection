@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgriVision Pro is an AI crop disease detection and autonomous field telemetry dashboard with treatment guidance and live GPS.">
+  <meta name="theme-color" content="#07140c">
+  <meta name="color-scheme" content="dark light">
   <title>AGRIVISION PRO | Foliar Pathology & Autonomous Telemetry Workstation</title>
   
   <!-- Leaflet GIS & High-Performance Web Fonts -->
@@ -11,6 +14,8 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="//unpkg.com">
+  <link rel="dns-prefetch" href="//tile.openstreetmap.org">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
@@ -731,9 +736,25 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
       .location-toolbar .btn-solid-primary { flex:1; }
     }
 
+    /* AGRIVISION PERFORMANCE & ACCESSIBILITY PASS 5 */
+    html { scroll-behavior:smooth; }
+    .skip-link { position:fixed; left:12px; top:12px; z-index:99999; transform:translateY(-160%); padding:10px 14px; border-radius:10px; background:var(--primary); color:#04130b; font:700 12px 'Plus Jakarta Sans',sans-serif; }
+    .skip-link:focus { transform:translateY(0); }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:3px solid color-mix(in srgb,var(--primary-bright) 75%,white); outline-offset:3px; }
+    .dashboard-bento .card-panel { content-visibility:auto; contain-intrinsic-size:auto 560px; }
+    .advisory-results-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; color:var(--text-muted); font:600 10px 'JetBrains Mono',monospace; }
+    .advisory-load-more { padding:7px 12px; border:1px solid var(--border-accent); border-radius:9px; background:var(--badge-bg); color:var(--primary-bright); font:700 10px 'JetBrains Mono',monospace; cursor:pointer; }
+    .advisory-load-more[hidden] { display:none; }
+    img { max-width:100%; }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+    }
+
   </style>
 </head>
 <body class="theme-obsidian">
+  <a class="skip-link" href="#main-dashboard">Skip to dashboard</a>
 
   <section class="agri-command-hero">
     <div class="agri-hero-copy">
@@ -845,7 +866,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     </div>
   </div>
 
-  <main class="dashboard-bento">
+  <main class="dashboard-bento" id="main-dashboard">
     <div style="display: flex; flex-direction: column; gap: 20px;">
       <section class="card-panel">
         <div class="panel-head">
@@ -913,7 +934,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 
         <div class="pathology-banner-card" id="pathology-banner">
           <div style="display: flex; align-items: center; gap: 14px; flex: 1; min-width: 260px;">
-            <img id="pathology-med-img" src="medicine_images/metalaxyl_mancozeb_mz.jpg" alt="Prescribed Medicine" onclick="openMedicineViewer(currentDiagnosis.medImg)" title="Click to inspect medicine image &amp; dosage" style="width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 2px solid var(--border-accent); background: #fff; flex-shrink: 0; cursor: pointer;">
+            <img id="pathology-med-img" src="medicine_images/metalaxyl_mancozeb_mz.jpg" alt="Prescribed Medicine" width="64" height="64" decoding="async" onclick="openMedicineViewer(currentDiagnosis.medImg)" title="Click to inspect medicine image &amp; dosage" style="width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 2px solid var(--border-accent); background: #fff; flex-shrink: 0; cursor: pointer;">
             <div>
               <div style="font-family:'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: #fca5a5;" id="pathology-title">
                 ⚠️ PATHOLOGY DETECTED: Potato Late Blight
@@ -1035,8 +1056,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
         </div>
 
         <div style="display: flex; gap: 8px;">
-          <input type="text" id="advisory-search" placeholder="Search crop, disease or fungicide (e.g. Mancozeb, Potato, Rust)..." class="input-field" oninput="filterAdvisory()">
-          <select id="advisory-cat" class="input-field" style="width: 220px;" onchange="filterAdvisory()">
+          <input type="text" id="advisory-search" placeholder="Search crop, disease or fungicide (e.g. Mancozeb, Potato, Rust)..." class="input-field" oninput="scheduleAdvisoryFilter()" aria-label="Search crop advisory">
+          <select id="advisory-cat" class="input-field" style="width: 220px;" onchange="filterAdvisory()" aria-label="Filter advisory category">
             <option value="ALL">All Categories (113 entries)</option>
             <option value="Vegetables">Vegetables</option>
             <option value="Pulses & Oilseeds">Pulses &amp; Oilseeds</option>
@@ -1047,7 +1068,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
           </select>
         </div>
 
-        <div style="max-height: 220px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 10px; margin-top: 10px;">
+        <div style="max-height: 320px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 10px; margin-top: 10px;" tabindex="0" aria-label="Crop treatment results">
           <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
             <thead>
               <tr style="background: var(--bg-card); position: sticky; top: 0; border-bottom: 1px solid var(--border-subtle);">
@@ -1062,6 +1083,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
             </thead>
             <tbody id="advisory-tbody"></tbody>
           </table>
+        </div>
+        <div class="advisory-results-bar" aria-live="polite">
+          <span id="advisory-count">Loading crop advisory…</span>
+          <button type="button" class="advisory-load-more" id="advisory-load-more" onclick="loadMoreAdvisory()">Show more results</button>
         </div>
       </section>
     </div>
@@ -3184,6 +3209,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     let autoSpeakEnabled = false;
     let autoDispatchEnabled = true;
     let notificationCount = 1;
+    let advisoryRenderData = [];
+    let advisoryVisibleCount = 20;
+    let advisoryFilterTimer = null;
+    let sceneRenderToken = 0;
 
     let currentDiagnosis = {
       crop: "Potato",
@@ -3695,8 +3724,11 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       const canvas = document.getElementById("cvCanvas");
       const ctx = canvas.getContext("2d");
 
+      const renderToken = ++sceneRenderToken;
       const leafImage = new Image();
+      leafImage.decoding = "async";
       leafImage.onload = () => {
+        if (renderToken !== sceneRenderToken) return;
         ctx.fillStyle = "#020604";
         ctx.fillRect(0, 0, 960, 540);
         const scale = Math.min(960 / leafImage.width, 540 / leafImage.height);
@@ -4104,25 +4136,39 @@ Timestamp: ${new Date().toLocaleString()} IST`;
       showToast("💾 CSV Exported.");
     }
 
-    function renderAdvisory(data) {
+    function renderAdvisory(data, reset = true) {
+      if (reset) {
+        advisoryRenderData = data;
+        advisoryVisibleCount = 20;
+      }
       const tbody = document.getElementById("advisory-tbody");
+      const visible = advisoryRenderData.slice(0, advisoryVisibleCount);
+      const fragment = document.createDocumentFragment();
       tbody.innerHTML = "";
-      data.forEach(d => {
+      visible.forEach(d => {
         const idx = diseases.findIndex(x => x.sno === d.sno);
         const tr = document.createElement("tr");
         tr.style.cursor = "pointer";
         tr.title = "Click to load this crop's plant image for detection";
+        tr.tabIndex = 0;
+        tr.setAttribute("aria-label", `${d.crop}: ${d.disease}`);
         tr.onclick = () => selectExcelCrop(idx);
+        tr.onkeydown = (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectExcelCrop(idx);
+          }
+        };
         tr.innerHTML = `
           <td style="padding:8px 12px; font-family:'JetBrains Mono', monospace; color:var(--text-dim);">${d.sno}</td>
-          <td style="padding:6px 12px;"><img src="${d.leafImg}" alt="${d.crop}" style="width:48px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border-subtle);"></td>
+          <td style="padding:6px 12px;"><img src="${d.leafImg}" alt="" loading="lazy" decoding="async" width="48" height="32" style="width:48px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border-subtle);"></td>
           <td style="padding:8px 12px; font-weight:600; color:var(--primary-bright);">${d.crop}</td>
           <td style="padding:8px 12px;"><strong>${d.disease}</strong><div style="font-size:10px; color:var(--text-dim);">${d.pathogen}</div></td>
           <td style="padding:8px 12px; color:var(--text-dim);">${d.height}</td>
           <td style="padding:8px 12px;">${d.symptoms}</td>
           <td style="padding:8px 12px;">
             <div style="display:flex; align-items:center; gap:8px;">
-              <img src="${d.medImg}" alt="${d.medName}" onclick="event.stopPropagation(); openMedicineViewer('${d.medImg}');" title="Click to view medicine image" style="width:32px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border-accent); background:#fff; flex-shrink:0; cursor:pointer;">
+              <img src="${d.medImg}" alt="${d.medName}" loading="lazy" decoding="async" width="32" height="32" onclick="event.stopPropagation(); openMedicineViewer('${d.medImg}');" title="Click to view medicine image" style="width:32px; height:32px; object-fit:cover; border-radius:6px; border:1px solid var(--border-accent); background:#fff; flex-shrink:0; cursor:pointer;">
               <div>
                 <div style="color:var(--primary-bright); font-weight:600;">${d.pesticides}</div>
                 <div style="font-size:10px; color:var(--text-dim);">${d.medGroup}</div>
@@ -4130,19 +4176,39 @@ Timestamp: ${new Date().toLocaleString()} IST`;
             </div>
           </td>
         `;
-        tbody.appendChild(tr);
+        fragment.appendChild(tr);
       });
+      tbody.appendChild(fragment);
+      const count = document.getElementById("advisory-count");
+      const more = document.getElementById("advisory-load-more");
+      if (count) count.textContent = advisoryRenderData.length
+        ? `Showing ${visible.length} of ${advisoryRenderData.length} remedies`
+        : "No matching remedies found";
+      if (more) {
+        more.hidden = visible.length >= advisoryRenderData.length;
+        more.textContent = `Show ${Math.min(20, advisoryRenderData.length - visible.length)} more`;
+      }
+    }
+
+    function loadMoreAdvisory() {
+      advisoryVisibleCount += 20;
+      renderAdvisory(advisoryRenderData, false);
+    }
+
+    function scheduleAdvisoryFilter() {
+      clearTimeout(advisoryFilterTimer);
+      advisoryFilterTimer = setTimeout(filterAdvisory, 160);
     }
 
     function filterAdvisory() {
-      const q = document.getElementById("advisory-search").value.toLowerCase();
+      const q = document.getElementById("advisory-search").value.trim().toLowerCase();
       const cat = document.getElementById("advisory-cat").value;
       const filtered = diseases.filter(d => {
         const mCat = cat === "ALL" || d.category === cat;
-        const mQ = !q || d.crop.toLowerCase().includes(q) || d.disease.toLowerCase().includes(q) || d.pesticides.toLowerCase().includes(q);
-        return mCat && mQ;
+        const searchable = `${d.crop} ${d.disease} ${d.pesticides} ${d.symptoms}`.toLowerCase();
+        return mCat && (!q || searchable.includes(q));
       });
-      renderAdvisory(filtered);
+      renderAdvisory(filtered, true);
     }
 
     const MEDICINES_GALLERY = [
