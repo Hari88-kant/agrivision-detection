@@ -73,7 +73,7 @@ When the examiner asks: *"How is the hardware connected to the microcontroller?"
 ---
 
 ### 5. Summary of Files in Your Project Folder
-1. `index.html` & `Agrivision Real time foliar crop disease Detection.html`: Complete, standalone web dashboard with green cyber-agri styling, live location monitoring, photo upload, bounding boxes, voice speech output, and 113-disease chemical lookup.
+1. `index.html`: Complete, standalone web dashboard with green cyber-agri styling, live location monitoring, photo upload, bounding boxes, voice speech output, and 113-disease chemical lookup.
 2. `esp32_rover_firmware.ino`: Production ESP32 C++ firmware with L298N PWM motor control, HC-SR04 sonar safety stop, battery ADC, and WebSocket server.
 3. `edge_yolov8_inference.py`: Python companion script running YOLOv8 foliar pathology inference, GPS tagging, and telemetry streaming.
 4. `crop_diseases_low_height_no_paddy.xlsx`: Primary dataset containing 113 low-height crop foliar diseases, symptoms, and CIB&RC-approved chemical formulations.
